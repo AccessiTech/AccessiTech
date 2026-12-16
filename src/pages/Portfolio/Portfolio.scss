@@ -1,0 +1,57 @@
+.portfolio-page {
+  .project-thumbnail {
+    display: block;
+    max-width: min(100%, 18rem);
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  ul.gallery-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .gallery-preview img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  ul:not(.breadcrumb):not(.selected-work-list):not(.gallery-preview) {
+    list-style: disc;
+    padding-left: 2rem;
+  }
+
+  .selected-work-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ol:not(.breadcrumb) {
+    list-style: decimal;
+    padding-left: 2rem;
+  }
+
+  a:not(.btn) {
+    color: $pink-dark;
+    text-decoration: underline;
+
+    &:visited {
+      color: $pink-dark;
+      text-decoration-color: currentColor;
+    }
+
+    &:hover {
+      color: darken($pink-dark, 10%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $darkBlue;
+      outline-offset: 3px;
+      text-decoration: underline;
+    }
+  }
+}

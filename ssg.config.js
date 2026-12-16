@@ -1,4 +1,5 @@
 import reactPlugin from '@vitejs/plugin-react-swc';
+import { portfolioMetadataPath, portfolioPaths } from './scripts/portfolio-paths.js';
 
 // Note: defineConfig is not imported from @accessitech/vite-ssg — that import
 // causes a runtime ESM error that prevents vite-ssg from loading this config,
@@ -31,6 +32,7 @@ export const config = {
     '/products/cccs',
     '/about',
     '/contact',
+    ...portfolioPaths,
   ],
   // staticMetaData is 1:1 indexed with staticPaths — each file provides unique
   // page-level metadata for its route. The page's own <Metadata> component also
@@ -58,6 +60,7 @@ export const config = {
     'src/pages/Products/cccs-meta.ts', // 19: /products/cccs
     'src/App/meta.ts', // 20: /about  (use App meta as fallback; About page <Metadata> component provides the real SEO)
     'src/App/meta.ts', // 21: /contact
+    ...portfolioPaths.map(portfolioMetadataPath),
   ],
   productionUrlBase: 'https://www.accessi.tech',
   pathsBuilder: items =>

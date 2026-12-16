@@ -1,0 +1,654 @@
+[
+  {
+    "slug": "theMaybe",
+    "thumbnail": {
+      "src": "/assets/portfolio/theMaybe/theMaybe.jpg",
+      "alt": "The Maybe logo on a light yellow background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/theMaybe/theMaybe.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "pinkHorizon",
+    "thumbnail": {
+      "src": "/assets/portfolio/pinkHorizon/pinkHorizon.jpg",
+      "alt": "Pink Horizon Consulting logo on a magenta background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/pinkHorizon/pinkHorizon.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "openBooks",
+    "thumbnail": {
+      "src": "/assets/portfolio/openBooks/openBooks.jpg",
+      "alt": "Open Books logo on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/openBooks/openBooks.jpg"
+      },
+      {
+        "src": "/assets/portfolio/openBooks/landing.jpg"
+      },
+      {
+        "src": "/assets/portfolio/openBooks/history.jpg"
+      },
+      {
+        "src": "/assets/portfolio/openBooks/map.jpg"
+      },
+      {
+        "src": "/assets/portfolio/openBooks/books.jpg"
+      },
+      {
+        "src": "/assets/portfolio/openBooks/donate.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "fenomenalFunds",
+    "thumbnail": {
+      "src": "/assets/portfolio/fenomenalFunds/fenomenalFunds.jpg",
+      "alt": "Fenomenal Funds logo on a yellow background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/fenomenalFunds/fenomenalFunds.jpg"
+      },
+      {
+        "src": "/assets/portfolio/fenomenalFunds/plugins.jpg"
+      },
+      {
+        "src": "/assets/portfolio/fenomenalFunds/customCode.jpg"
+      },
+      {
+        "src": "/assets/portfolio/fenomenalFunds/plugin.jpg"
+      },
+      {
+        "src": "/assets/portfolio/fenomenalFunds/analytics.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "parityLab",
+    "thumbnail": {
+      "src": "/assets/portfolio/parityLab/parityLab.png",
+      "alt": "Typographic logo, a maroon P shape next to the words Parity Lab, on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/parityLab/homepage.png"
+      },
+      {
+        "src": "/assets/portfolio/parityLab/infographic.png"
+      },
+      {
+        "src": "/assets/portfolio/parityLab/donate.png"
+      }
+    ]
+  },
+  {
+    "slug": "accessitech",
+    "thumbnail": {
+      "src": "/assets/portfolio/accessitech/accessitech.jpg",
+      "alt": "Accessitech typographic logo in white on a radial gradient background of magenta, teal, and navy blue"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/accessitech/accessitech.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "openclassrooms",
+    "thumbnail": {
+      "src": "/assets/portfolio/openclassrooms/openclassrooms.jpg",
+      "alt": "OpenClassrooms logo on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/openclassrooms/openclassrooms.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "gisida",
+    "thumbnail": {
+      "src": "/assets/portfolio/gisida/gisida-0-feat.jpg",
+      "alt": "Gisida Logo, green G shape with a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/gisida/gisida-gal7-cycloneResponse.jpg"
+      },
+      {
+        "src": "/assets/portfolio/gisida/gisida-gal1-UGatlas.jpg"
+      },
+      {
+        "src": "/assets/portfolio/gisida/gisida-gal3-detailView.jpg"
+      },
+      {
+        "src": "/assets/portfolio/gisida/gisida-gal4-summaryChart.jpg"
+      },
+      {
+        "src": "/assets/portfolio/gisida/gisida-gal5-summarySplash.jpg"
+      },
+      {
+        "src": "/assets/portfolio/gisida/gisida-gal6-sectorSummary.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "qube",
+    "thumbnail": {
+      "src": "/assets/portfolio/qube/qube-0-feat.jpg",
+      "alt": "Qube Logo, a blue and purple 3D cube icon with a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/qube/qube-1-research-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/qube/qube-2-synthesis-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/qube/qube-3-ideation-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/qube/qube-4-prototype-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/qube/qube-5-evaluate-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/qube/qube-6-iterate-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/qube/qube-7-product-gal.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "ECDNeK",
+    "thumbnail": {
+      "src": "/assets/portfolio/ECDNeK/ECDNeK_0galThumb_2x.jpg",
+      "alt": "ECDNeK Logo, next to the words ECD Network for Kenya, on a grey background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/ECDNeK/ECDNeK_1gal_Home_2x.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ECDNeK/ECDNeK_2gal_Members_2x.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ECDNeK/ECDNeK_3gal_Member_2x.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ECDNeK/ECDNeK_4gal_Join_2x.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ECDNeK/ECDNeK_5gal_Logo_2x.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "Kidogo2",
+    "thumbnail": {
+      "src": "/assets/portfolio/Kidogo2/Kidogo2-0-GalThumb.jpg",
+      "alt": "Text that reads M and E Pipeline, on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/Kidogo2/Kidogo2-1-Pipeline.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Kidogo2/Kidogo2-2-TrainingSlides-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Kidogo2/Kidogo2-3-Training-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Kidogo2/Kidogo2-4-Dashboard.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Kidogo2/Kidogo2-5-Gist.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "NBCVid",
+    "thumbnail": {
+      "src": "/assets/portfolio/NBCVid/NBCVid-Feat.jpg",
+      "alt": "NBC logo above white text that reads Video Team, on a black background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/NBCVid/NBCVid-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/NBCVid/NBCVid-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/NBCVid/NBCVid-Gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/NBCVid/NBCVid-Gal2.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "BusyBee",
+    "thumbnail": {
+      "src": "/assets/portfolio/BusyBee/BusyBee-Feat.jpg",
+      "alt": "Screenshot of BusyBee game play, with a bee character and flowers in the foreground and a blue sky with clouds in the background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/BusyBee/BusyBee-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/BusyBee/BusyBee-Gal2.jpg"
+      },
+      {
+        "src": "/assets/portfolio/BusyBee/BusyBee-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/BusyBee/BusyBee-Gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/BusyBee/BusyBee-Gal5.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "today",
+    "thumbnail": {
+      "src": "/assets/portfolio/today/today-0-feat.jpg",
+      "alt": "Today logo on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/today/today-gal1-Cover.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal2-videoHub.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal3-canonicVideo.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal4-visualFront.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal5-articlePage.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal6-contributers.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal7-serverSideGist.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal8-clientSideGist.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal9-FEandWorkflowArchGist.jpg"
+      },
+      {
+        "src": "/assets/portfolio/today/today-gal10-wallOfGreen.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "LHAP",
+    "thumbnail": {
+      "src": "/assets/portfolio/LHAP/LHAP-feat.jpg",
+      "alt": "White typographic logo that reads LivelyHoods, on a blue background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/LHAP/LHAP-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/LHAP/LHAP-Gal2.jpg"
+      },
+      {
+        "src": "/assets/portfolio/LHAP/LHAP-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/LHAP/LHAP-Gal4.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "nbcnews",
+    "thumbnail": {
+      "src": "/assets/portfolio/nbcnews/nbcnews-feat2.jpg",
+      "alt": "NBC logo next to white text that reads NBC News, on a black background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal2.jpg"
+      },
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal5.jpg"
+      },
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal6.jpg"
+      },
+      {
+        "src": "/assets/portfolio/nbcnews/nbcnews-gal7.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "msnbc",
+    "thumbnail": {
+      "src": "/assets/portfolio/msnbc/msnbc-galThumb_2x.jpg",
+      "alt": "NBC logo next to black text that reads MSNBC, on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/msnbc/msnbc-Gal1a.jpg"
+      },
+      {
+        "src": "/assets/portfolio/msnbc/msnbc-Gal2a.jpg"
+      },
+      {
+        "src": "/assets/portfolio/msnbc/msnbc-Gal3a.jpg"
+      },
+      {
+        "src": "/assets/portfolio/msnbc/msnbc-Gal4a.jpg"
+      },
+      {
+        "src": "/assets/portfolio/msnbc/msnbc-Gal5.jpg"
+      },
+      {
+        "src": "/assets/portfolio/msnbc/msnbc-Gal6.png"
+      }
+    ]
+  },
+  {
+    "slug": "upendo",
+    "thumbnail": {
+      "src": "/assets/portfolio/upendo/upendo_thumbGal_2x.jpg",
+      "alt": "Upendo logo on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/upendo/upendo_1_FullPage_2x.jpg"
+      },
+      {
+        "src": "/assets/portfolio/upendo/upendo_2_WP_2x.jpg"
+      },
+      {
+        "src": "/assets/portfolio/upendo/upendo_3_Logo_2x.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "TemplateFramework",
+    "thumbnail": {
+      "src": "/assets/portfolio/TemplateFramework/TemplateFramework-Feat3.jpg",
+      "alt": "Black initials YP underlined by a yellow bar, on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/TemplateFramework/TemplateFramework-Gal1b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TemplateFramework/TemplateFramework-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TemplateFramework/TemplateFramework-Gal4b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TemplateFramework/TemplateFramework-Gal5b.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "Premium",
+    "thumbnail": {
+      "src": "/assets/portfolio/Premium/Premium-Feat1.jpg",
+      "alt": "Screenshot of a web product gallery with a black background and large header image of a red couch"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/Premium/Premium-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Premium/Premium-Gal2.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Premium/Premium-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Premium/Premium-Gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Premium/Premium-Gal5.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "Water1stOrg",
+    "thumbnail": {
+      "src": "/assets/portfolio/Water1st/Water1st-Featb.jpg",
+      "alt": "Screenshot of the Water 1st website with a large header image of a woman in a crowd"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal1b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal3b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal4b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal5b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal6b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/Water1st-Gal7b.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "Water1stCampaign",
+    "thumbnail": {
+      "src": "/assets/portfolio/Water1st/W1Campaign-Gal3.jpg",
+      "alt": "Typographic logo that reads Carry 5 walk for water, on a blue background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/Water1st/W1Campaign-Gal1b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/W1Campaign-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/W1Campaign-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/W1Campaign-Gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Water1st/W1Campaign-Gal5.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "ROL",
+    "thumbnail": {
+      "src": "/assets/portfolio/ROL/ROL-Feat.jpg",
+      "alt": "Mockup of a mobile user experience on iPhones, with a grey background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal3b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal4b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal5b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal6b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/ROL/ROL-Gal7b.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "TasteFinder",
+    "thumbnail": {
+      "src": "/assets/portfolio/TasteFinder/TasteFinder-Feat.jpg",
+      "alt": "Screenshot of a homepage with text reading Find the wine for you over a background of wine bottles"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal1b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal3b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal5b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal6b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal7b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/TasteFinder/TasteFinder-Gal8b.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "Redbook",
+    "thumbnail": {
+      "src": "/assets/portfolio/Redbook/Redbook-Feat.jpg",
+      "alt": "Screenshot of a landing page with a search bar and categorized lists on a white background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/Redbook/Redbook-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Redbook/Redbook-Gal2.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Redbook/Redbook-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Redbook/Redbook-Gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Redbook/Redbook-Gal5.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Redbook/Redbook-Gal6.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "CPI",
+    "thumbnail": {
+      "src": "/assets/portfolio/CPI/CPI-Feat.jpg",
+      "alt": "Community Partners International typographic logo on a maroon background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/CPI/CPI-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/CPI/CPI-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/CPI/CPI-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/CPI/CPI-Gal4.jpg"
+      },
+      {
+        "src": "/assets/portfolio/CPI/CPI-Gal5.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "KCCI",
+    "thumbnail": {
+      "src": "/assets/portfolio/KCCI/KCCI-Feat.jpg",
+      "alt": "Kenya Community Childcare Initiative logo on a blue background"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/KCCI/KCCI-Gal1.jpg"
+      },
+      {
+        "src": "/assets/portfolio/KCCI/KCCI-Gal2b.jpg"
+      },
+      {
+        "src": "/assets/portfolio/KCCI/KCCI-Gal3.jpg"
+      },
+      {
+        "src": "/assets/portfolio/KCCI/KCCI-Gal4.jpg",
+        "pdf": "/assets/portfolio/KCCI/KCCI-4.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "Kidogo",
+    "thumbnail": {
+      "src": "/assets/portfolio/Kidogo1/Kidogo-1-Curriculum-th.jpg",
+      "alt": "Kidogo curriculum handbook shown open beside its cover"
+    },
+    "gallery": [
+      {
+        "src": "/assets/portfolio/Kidogo1/Kidogo-1-Curriculum-gal.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Kidogo1/Kidogo-2-logos.jpg"
+      },
+      {
+        "src": "/assets/portfolio/Kidogo1/Kidogo-3-Website-gal.jpg"
+      }
+    ]
+  }
+]

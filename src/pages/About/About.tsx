@@ -27,12 +27,12 @@ export const ABOUT_S2_HEADING = 'Education & Career Breadth';
 export const ABOUT_S2_P1 =
   "The thread starts at Cornish College of the Arts \u2014 where design meant understanding people before making anything for them. That instinct sharpened into method at the University of Washington, where I earned a master's in Human Computer Interaction + Design, grounding intuition in research methodology and systems thinking.";
 export const ABOUT_S2_P2 =
-  'Eighteen years across sectors followed: neuroscience research, university education platforms, humanitarian data systems, and enterprise tech — including software engineering at Red Hat. Each domain added a different lens. Research demanded rigor. Humanitarian work demanded radical accessibility under constraint. Enterprise tech demanded systems that scale. None of them had solved the gap.';
+  'Eighteen years across sectors followed: neuroscience research, university education platforms, humanitarian data systems, and news technology. Each domain added a different lens. Research demanded rigor. Humanitarian work demanded accessibility under constraint. News technology demanded systems that scale. None of them had solved the gap.';
 
 // ── Section 3: The Turning Point ────────────────────────────────────────────
 export const ABOUT_S3_HEADING = 'The Break That Rebuilt the Work';
 export const ABOUT_S3_P1 =
-  'In 2020, I was diagnosed with Psoriatic Arthritis. Deep fissures across my palms made sustained keyboard work acutely painful. For eighteen months on disability leave, the question stopped being "when do I go back?" and became "can I go back at all?" I tested every assistive technology I could find. Most fell short of the actual demands of the work.';
+  'I was diagnosed with Psoriatic Arthritis in my early twenties. In 2020, a flare caused deep fissures across my palms, making sustained keyboard work acutely painful. For eighteen months on disability leave, the question stopped being "when do I go back?" and became "can I go back at all?" I tested every assistive technology I could find. Most fell short of the actual demands of the work.';
 export const ABOUT_S3_P2 =
   'GitHub Copilot changed that. And with it came a reframe that reorganized everything I thought I knew about what this career could be:';
 export const ABOUT_S3_QUOTE =

@@ -40,6 +40,11 @@ function Header() {
               About
             </Link>
           </li>
+          <li>
+            <Link to="/portfolio" className={pathname.startsWith('/portfolio') ? 'active' : ''}>
+              Portfolio
+            </Link>
+          </li>
           <li className="nav-dropdown">
             <Link to="/services" className={pathname === '/services' ? 'active' : ''}>
               Services

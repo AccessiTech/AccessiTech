@@ -11,6 +11,11 @@ describe('ContactForm', () => {
     vi.clearAllMocks();
   });
 
+  it('preselects employment inquiries from portfolio links', () => {
+    renderWithProviders(<ContactForm />, { route: '/contact?inquiry=employment' });
+    expect(screen.getByRole('combobox', { name: /inquiry type/i })).toHaveValue('Employment');
+  });
+
   it('renders all fields', () => {
     renderWithProviders(<ContactForm />);
     expect(screen.getByTestId('contact-name')).toBeInTheDocument();

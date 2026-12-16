@@ -60,7 +60,7 @@ describe('Footer Component', () => {
     const contactList = screen.getByLabelText(CONTACT_LIST);
     expect(contactList).toBeInTheDocument();
     // Check for all contact links
-    expect(screen.getByTitle('Fiverr at accessiTech')).toBeInTheDocument();
+    expect(screen.queryByTitle('Fiverr at accessiTech')).not.toBeInTheDocument();
     expect(screen.getByTitle('LinkedIn at AccessiTech LLC')).toBeInTheDocument();
     expect(screen.getByTitle('Reddit at u/accessiTech')).toBeInTheDocument();
     expect(screen.getByTitle('Twitter at accessiT3ch')).toBeInTheDocument();

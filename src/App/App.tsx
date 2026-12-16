@@ -35,6 +35,12 @@ import AIIntegrationPage from '../pages/Services/consulting/AIIntegrationPage';
 import QAPage from '../pages/Services/consulting/QAPage';
 import About from '../pages/About/About';
 import Contact from '../pages/Contact/Contact';
+import {
+  PortfolioOverview,
+  PortfolioFocus,
+  PortfolioCollection,
+  PortfolioProject,
+} from '../pages/Portfolio/Portfolio';
 
 export interface AppProps {
   path?: string;
@@ -150,6 +156,10 @@ export const App = (props: AppProps) => {
             <Route path="/products/cccs" element={<CCCs_Route />} />
             <Route path="/about" element={<About_Route />} />
             <Route path="/contact" element={<Contact_Route />} />
+            <Route path="/portfolio" element={<PortfolioOverview />} />
+            <Route path="/portfolio/projects" element={<PortfolioCollection />} />
+            <Route path="/portfolio/projects/:slug" element={<PortfolioProject />} />
+            <Route path="/portfolio/:focus" element={<PortfolioFocus />} />
             <Route path="*" element={<NotFound_Route />} />
           </Routes>
         ) : (
@@ -189,6 +199,10 @@ export const App = (props: AppProps) => {
               <Route path="/products/cccs" element={<CCCs_Route />} />
               <Route path="/about" element={<About_Route />} />
               <Route path="/contact" element={<Contact_Route />} />
+              <Route path="/portfolio" element={<PortfolioOverview />} />
+              <Route path="/portfolio/projects" element={<PortfolioCollection />} />
+              <Route path="/portfolio/projects/:slug" element={<PortfolioProject />} />
+              <Route path="/portfolio/:focus" element={<PortfolioFocus />} />
               <Route path="*" element={<NotFound_Route />} />
             </Routes>
           </Suspense>

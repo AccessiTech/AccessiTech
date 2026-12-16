@@ -9,7 +9,7 @@ export const CONTACT_META_DESC =
   'Get in touch with AccessiTech for consulting, mentorship, or QA services.';
 export const CONTACT_HEADING = 'Get in Touch';
 export const CONTACT_INTRO =
-  "Have a project in mind, need accessibility guidance, or want to explore mentorship opportunities? We'd love to hear from you. Fill out the form below or book a call directly.";
+  "Hiring for a role or looking for help with a project? I'd love to hear from you. You can use the form below or book a call directly.";
 export const CONTACT_CALENDLY_LABEL = 'Prefer to schedule directly? Book a discovery call.';
 
 const contactMetadata = {
@@ -32,6 +32,9 @@ export const Contact = () => {
 
             <h2>{CONTACT_HEADING}</h2>
             <p>{CONTACT_INTRO}</p>
+            <p>
+              Email <a href="mailto:conor@accessi.tech">conor@accessi.tech</a>.
+            </p>
 
             <CalendlyButton
               label={CONTACT_CALENDLY_LABEL}

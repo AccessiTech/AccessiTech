@@ -9,6 +9,7 @@ export interface ContactFormProps {
 
 const INQUIRY_OPTIONS = [
   'General Inquiry',
+  'Employment',
   'Consulting',
   'Mentorship',
   'Quality Assurance',
@@ -20,6 +21,7 @@ const INQUIRY_PARAM_MAP: Record<string, string> = {
   mentorship: 'Mentorship',
   qa: 'Quality Assurance',
   general: 'General Inquiry',
+  employment: 'Employment',
   other: 'Other',
 };
 

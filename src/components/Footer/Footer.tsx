@@ -1,7 +1,6 @@
 import { Col, Row, Container } from 'react-bootstrap';
 import {
   COMPANY_TITLE,
-  FIVERR_URL,
   GITHUB_ISSUES_URL,
   LINKEDIN_URL,
   REDDIT_URL,
@@ -15,7 +14,6 @@ export const CONTACT_LIST = 'Contact List';
 export const REPORTING_AN_ISSUE = 'Reporting an Issue';
 export const FOOTER = 'Footer';
 export const REACH_OUT_HEADER = 'Reach Out!';
-export const FOOTER_FIVERR = 'Fiverr at accessiTech';
 export const FOOTER_LINKEDIN = 'LinkedIn at AccessiTech LLC';
 export const FOOTER_REDDIT = 'Reddit at u/accessiTech';
 export const FOOTER_TWITTER = 'Twitter at accessiT3ch';
@@ -89,17 +87,6 @@ function Footer() {
                 </a>
               </li>
               */}
-                  <li className="mb-3">
-                    <a
-                      href={FIVERR_URL}
-                      target={TARGET_BLANK}
-                      rel="noopener noreferrer"
-                      title={FOOTER_FIVERR}
-                      className="text-white"
-                    >
-                      {FOOTER_FIVERR}
-                    </a>
-                  </li>
                   <li className="mb-3">
                     <a
                       href={LINKEDIN_URL}

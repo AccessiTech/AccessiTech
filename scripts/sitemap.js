@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { getMetaData } from './rss.js';
+import { portfolioPaths } from './portfolio-paths.js';
 
 export function readCNAME(filePath, fsDep = fs) {
   try {
@@ -250,6 +251,16 @@ export function generateSitemap({
       status: 'published',
     },
   ];
+  pages.push(
+    ...portfolioPaths.map(url => ({
+      url,
+      changefreq: 'monthly',
+      priority: 0.7,
+      image: PUBLIC_IMAGE_DIR + 'default.png',
+      imageAlt: 'AccessiTech logo',
+      status: 'published',
+    }))
+  );
   const blogDir = pathDep.join(rootDir, 'public/data');
   const blogFiles = getAllMarkdownFiles(blogDir, fsDep, pathDep);
   const disclosuresDir = pathDep.join(rootDir, 'public/disclosures');

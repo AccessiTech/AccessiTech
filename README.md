@@ -115,6 +115,20 @@ The pre-commit hook runs lint-staged, strict lint, and one non-watch test run.
 processes by name or port, and test failures propagate normally. No cleanup of
 unrelated development servers or test sessions is performed.
 
+Portfolio route metadata and sitemap entries also have a Node test:
+`yarn test:portfolio:routes`. The static-generation script regenerates the
+portfolio metadata modules from `scripts/portfolio-paths.js` before rendering
+and creates directory index files for clean portfolio URLs after rendering.
+Project descriptions and focus-view copy must remain consistent with that
+metadata. Portfolio thumbnails and gallery assets are imported into
+`public/assets/portfolio/` from the
+personal portfolio using `node scripts/import-portfolio-media.mjs <portfolio-repository>`.
+The importer refuses to overwrite different files. These public assets are copied
+into production builds, although project pages show galleries only in the local
+development client. Review image descriptions, rights, attribution and links
+before enabling a public gallery. The Locksmith screenshot
+with the obsolete interactive callout is excluded pending correction.
+
 ## 🧹 Code Formatting
 
 Format your code with Prettier:
