@@ -125,5 +125,10 @@ describe('App Component', () => {
       renderApp({ path: '/unknown-path' });
       expect(screen.getByTestId('mock-404')).toBeInTheDocument();
     });
+
+    it('renders 404 for the removed State of the Code route', () => {
+      renderApp({ path: '/services/mentorship/sotc' });
+      expect(screen.getByTestId('mock-404')).toBeInTheDocument();
+    });
   });
 });

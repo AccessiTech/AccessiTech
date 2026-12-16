@@ -29,7 +29,6 @@ import MentorshipPage from '../pages/Services/MentorshipPage';
 import CCCsPage from '../pages/Services/mentorship/CCCsPage';
 import CoachingPage from '../pages/Services/mentorship/CoachingPage';
 import OpenClassroomsPage from '../pages/Services/mentorship/OpenClassroomsPage';
-import SOTCPage from '../pages/Services/mentorship/SOTCPage';
 import ASaaPsPage from '../pages/Services/consulting/ASaaPsPage';
 import AIIntegrationPage from '../pages/Services/consulting/AIIntegrationPage';
 import QAPage from '../pages/Services/consulting/QAPage';
@@ -99,9 +98,6 @@ export const App = (props: AppProps) => {
   const OpenClassroomsPage_Route = isSSR
     ? OpenClassroomsPage
     : (lazy(() => import('../pages/Services/mentorship/OpenClassroomsPage')) as any);
-  const SOTCPage_Route = isSSR
-    ? SOTCPage
-    : (lazy(() => import('../pages/Services/mentorship/SOTCPage')) as any);
   const ASaaPsPage_Route = isSSR
     ? ASaaPsPage
     : (lazy(() => import('../pages/Services/consulting/ASaaPsPage')) as any);
@@ -148,7 +144,6 @@ export const App = (props: AppProps) => {
               path="/services/mentorship/openclassrooms"
               element={<OpenClassroomsPage_Route />}
             />
-            <Route path="/services/mentorship/sotc" element={<SOTCPage_Route />} />
             <Route path="/products" element={<ProductsHub_Route />} />
             <Route path="/products/wcag-series" element={<WCAGSeries_Route />} />
             <Route path="/products/endogenai" element={<EndogenAI_Route />} />
@@ -191,7 +186,6 @@ export const App = (props: AppProps) => {
                 path="/services/mentorship/openclassrooms"
                 element={<OpenClassroomsPage_Route />}
               />
-              <Route path="/services/mentorship/sotc" element={<SOTCPage_Route />} />
               <Route path="/products" element={<ProductsHub_Route />} />
               <Route path="/products/wcag-series" element={<WCAGSeries_Route />} />
               <Route path="/products/endogenai" element={<EndogenAI_Route />} />

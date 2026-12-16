@@ -1,6 +1,6 @@
 import { Row, Col } from 'react-bootstrap';
 import Metadata from '../../components/Metadata/Metadata';
-import metadata from '../../App/meta';
+import metadata from './meta';
 
 export const NOT_FOUND_HEADING = '404 - Page Not Found';
 export const NOT_FOUND_BODY =

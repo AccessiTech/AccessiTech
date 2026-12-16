@@ -290,7 +290,7 @@ Source Matrix)
 **Output**: `docs/services/consulting/*.html`, `docs/services/mentorship/*.html`  
 **Meta source**: per-service `*-meta.ts` files (e.g. `src/pages/Services/consulting/asaaps-meta.ts`)
 
-**Known service detail pages** (7 total):
+**Known service detail pages** (6 total):
 
 - `/services/consulting/asaaps` → `asaaps-meta.ts`
 - `/services/consulting/ai-integration` → `ai-integration-meta.ts`
@@ -298,7 +298,6 @@ Source Matrix)
 - `/services/mentorship/cccs` → `cccs-meta.ts`
 - `/services/mentorship/coaching` → `coaching-meta.ts`
 - `/services/mentorship/openclassrooms` → `openclassrooms-meta.ts`
-- `/services/mentorship/sotc` → `sotc-meta.ts`
 
 **Title pattern**: `[Service Name] | AccessiTech`  
 **Example**: `Accessible Software Design & Development | AccessiTech`

@@ -1,11 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import Header, { HEADER, GenericHeaderRow, HeaderRow, HomeHeaderRow } from '../Header';
 import { SKIP_TO_MAIN_CONTENT } from '../../../pages/Home/Home';
 import { COMPANY_TITLE, ROOT } from '../../../settings/strings';
 import { IMAGES_URL } from '../../../settings/env';
 
+expect.extend(toHaveNoViolations);
 // No need to mock SCSS files - they are handled by Vitest configuration
 
 // Mock A11Y component
@@ -38,10 +40,68 @@ describe('Header Component', () => {
     });
   };
 
-  const renderWithRouter = (component: React.ReactNode, initialPath = '/') => {
+  const renderWithRouter = (component: React.ReactNode, initialPath = '/', openMenu = true) => {
     mockLocation(initialPath);
-    return render(<MemoryRouter initialEntries={[initialPath]}>{component}</MemoryRouter>);
+    const result = render(<MemoryRouter initialEntries={[initialPath]}>{component}</MemoryRouter>);
+    if (openMenu) fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    return result;
   };
+
+  describe('Menu interaction', () => {
+    it('starts closed and toggles navigation with an accessible state', () => {
+      renderWithRouter(<Header />, '/', false);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      const navigation = document.getElementById('main-navigation');
+      expect(toggle).toHaveAttribute('aria-controls', 'main-navigation');
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      expect(navigation).not.toBeVisible();
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(navigation).toBeVisible();
+      expect(within(navigation!).getByRole('link', { name: 'Contact' })).toBeVisible();
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      expect(navigation).not.toBeVisible();
+    });
+
+    it('closes on Escape and returns focus to the toggle', () => {
+      renderWithRouter(<Header />);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      screen.getByRole('link', { name: 'Contact' }).focus();
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(toggle).toHaveFocus();
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('closes when clicking outside or selecting a navigation link', () => {
+      renderWithRouter(<Header />);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      fireEvent.pointerDown(document.body);
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(toggle);
+      fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('closes when the route changes', () => {
+      const { rerender } = renderWithRouter(<Header />, '/blog');
+      mockLocation('/wcag');
+      rerender(
+        <MemoryRouter initialEntries={['/wcag']}>
+          <Header />
+        </MemoryRouter>
+      );
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    });
+
+    it('has no automated accessibility violations when open', async () => {
+      const { container } = renderWithRouter(<Header />);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+  });
 
   describe('Basic Rendering', () => {
     it('renders with correct aria-label', () => {

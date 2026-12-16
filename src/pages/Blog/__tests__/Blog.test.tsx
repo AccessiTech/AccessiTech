@@ -103,6 +103,18 @@ describe('Blog', () => {
     expect(screen.getByRole('heading', { name: /WCAG Explained/i })).toBeInTheDocument();
   });
 
+  it('uses WCAG metadata for the .html URL', () => {
+    renderWithProviders(<Blog />, { route: '/wcag.html' });
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://www.accessi.tech/wcag'
+    );
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
+      'content',
+      expect.stringContaining('WCAG explanations')
+    );
+  });
+
   it('shows no articles if no blog entries are returned', async () => {
     blogEntries = [];
     renderWithProviders(<Blog />, { route: '/blog' });

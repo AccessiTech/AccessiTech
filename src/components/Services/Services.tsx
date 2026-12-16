@@ -28,10 +28,6 @@ export const COACHING_DESC =
 export const OPENCLASSROOMS_HEADER = 'OpenClassrooms mentorship';
 export const OPENCLASSROOMS_DESC =
   'Read about past mentorship experience supporting people learning web development. This is a historical account, not a current OpenClassrooms offering.';
-export const SOTC_HEADER = 'State of the Code (legacy page)';
-export const SOTC_DESC =
-  'This route is retained as a neutral legacy page. State of the Code is not currently being promoted as an active program.';
-
 export const LearnMoreInlineLink = ({ href }: { href: string }) => (
   <Link to={href} className="learn-more-inline-link">
     Learn more

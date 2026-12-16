@@ -19,7 +19,6 @@ import ASaaPsPage from '../pages/Services/consulting/ASaaPsPage';
 import AIIntegrationPage from '../pages/Services/consulting/AIIntegrationPage';
 import QAPage from '../pages/Services/consulting/QAPage';
 import CoachingPage from '../pages/Services/mentorship/CoachingPage';
-import SOTCPage from '../pages/Services/mentorship/SOTCPage';
 import CCCs from '../pages/Products/CCCs';
 import Contact from '../pages/Contact/Contact';
 import ContactForm from '../components/ContactForm/ContactForm';
@@ -105,15 +104,6 @@ describe('Conversion Pathways — Integration Tests', () => {
       const messageButton = screen.getByTestId('coaching-hub-message-btn');
       await user.click(messageButton);
       expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=mentorship');
-    });
-
-    it('retains the SOTC legacy page without promoting an initiative', () => {
-      renderWithProviders(<SOTCPage />);
-      expect(screen.getByRole('link', { name: /WCAG learning resources/i })).toHaveAttribute(
-        'href',
-        '/wcag'
-      );
-      expect(screen.queryByTestId('sotc-hub-message-btn')).not.toBeInTheDocument();
     });
   });
 
@@ -447,14 +437,6 @@ describe('Conversion Pathways — Integration Tests', () => {
       const messageButton = screen.getByTestId('coaching-hub-message-btn');
       fireEvent.click(messageButton);
       expect(messageButton).toBeInTheDocument();
-    });
-
-    it('verifies the SOTC legacy page links to active resources', () => {
-      renderWithProviders(<SOTCPage />);
-      expect(screen.getByRole('link', { name: /WCAG learning resources/i })).toHaveAttribute(
-        'href',
-        '/wcag'
-      );
     });
 
     it('verifies products hub links to portfolio and contact', () => {

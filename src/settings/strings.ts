@@ -46,7 +46,7 @@ export const HOME_DESCRIPTION =
 export const HOME_CANONICAL = HOME_URL + '/';
 export const BLOG_TITLE = 'Blog';
 export const BLOG_DESCRIPTION =
-  'Actionable guides, policy breakdowns, and lived-experience stories on accessibility from Conor—developer, advocate, and founder of AccessiTech LLC.';
+  'Practical accessibility guides, inclusive design insights, and technology stories from conor kelly, a digital accessibility specialist and software engineer.';
 export const BLOG_CANONICAL = HOME_URL + '/blog';
 export const DISCLOSURES_CANONICAL = HOME_URL + '/disclosures';
 

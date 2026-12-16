@@ -76,7 +76,7 @@ export interface BlogType extends React.FC<BlogProps> {
 export const Blog: BlogType = ({ hideDates, hideDescription, hideExcerpt }: BlogProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const pathname = location.pathname.replace(/\//, '');
+  const pathname = location.pathname.replace(/\.html$/i, '').replace(/\//, '');
   const pagename = pathname === 'wcag' ? 'WCAG Explained' : 'Blog';
   const order = pathname === 'wcag' ? BlogOrder.NATURAL : BlogOrder.DATE_DESC;
   const blog = useBlogEntriesArray({ pathname, order });
