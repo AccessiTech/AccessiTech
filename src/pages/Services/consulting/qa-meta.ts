@@ -6,9 +6,9 @@ import {
 } from '../../../settings/strings';
 
 export const metadata = {
-  title: `Quality Assurance & WCAG Testing | ${ACCESSITECH}`,
+  title: `Accessibility Testing & WCAG QA | ${ACCESSITECH}`,
   description:
-    'AccessiTech QA: WCAG 2.2 AA audits, manual NVDA/VoiceOver testing, and developer-ready remediation roadmaps for accessible digital systems.',
+    'Accessibility testing and QA for digital products, combining WCAG-based review, manual checks, and actionable findings.',
   canonical: `${HOME_URL}/services/consulting/qa`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

@@ -1,82 +1,64 @@
-import { vi } from 'vitest';
-const mockNavigate = vi.fn();
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual('react-router-dom');
-  return { ...actual, useNavigate: () => mockNavigate };
-});
-vi.mock('../../components/Metadata/Metadata', () => ({
-  __esModule: true,
-  default: () => <div data-testid="metadata" />,
-}));
-
-import { screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '../../../utils/__tests__/renderWithProviders';
 import ProductsHub from '../ProductsHub';
-import { PRODUCTS_HEADER, WCAG_SERIES_TITLE, OSS_TITLE, CCCS_TITLE } from '../../Home/Home';
-import { ENDOGENAI_HUB_TITLE } from '../ProductsHub';
+import metadata from '../meta';
 
-describe('ProductsHub Page', () => {
-  beforeEach(() => {
-    mockNavigate.mockClear();
-  });
+vi.mock('../../../components/Metadata/Metadata', () => ({
+  __esModule: true,
+  default: ({ title, description }: { title: string; description: string }) => (
+    <div data-testid="metadata" data-title={title} data-description={description} />
+  ),
+}));
 
-  it('renders the products heading', () => {
+describe('ProductsHub page', () => {
+  it('renders the approved heading, hiring-first CTA, and resource sections', () => {
     renderWithProviders(<ProductsHub />, { route: '/products' });
-    expect(screen.getByRole('heading', { level: 2, name: PRODUCTS_HEADER })).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Products and resources' })).toBeVisible();
+    expect(screen.getByText(/open to full-time opportunities and contract work/i)).toBeVisible();
+    expect(screen.getAllByRole('link', { name: 'Get in touch' })[0]).toHaveAttribute(
+      'href',
+      '/contact'
+    );
+    for (const section of [
+      'WCAG learning resources',
+      'Open-source projects',
+      'EndogenAI',
+      'Accessible learning content',
+      'Articles',
+    ]) {
+      expect(screen.getByRole('heading', { level: 2, name: section })).toBeVisible();
+    }
   });
 
-  it('renders all product cards including EndogenAI', () => {
+  it('preserves the intended routes with descriptive links', () => {
     renderWithProviders(<ProductsHub />, { route: '/products' });
-    expect(screen.getByText(WCAG_SERIES_TITLE)).toBeInTheDocument();
-    expect(screen.getByText(ENDOGENAI_HUB_TITLE)).toBeInTheDocument();
-    expect(screen.getByText(OSS_TITLE)).toBeInTheDocument();
-    expect(screen.getByText(CCCS_TITLE)).toBeInTheDocument();
+
+    expect(screen.getByRole('link', { name: 'Browse WCAG resources' })).toHaveAttribute(
+      'href',
+      '/wcag'
+    );
+    expect(screen.getByRole('link', { name: 'Explore open-source work' })).toHaveAttribute(
+      'href',
+      '/products/oss-asaaps'
+    );
+    expect(screen.getByRole('link', { name: 'Explore EndogenAI' })).toHaveAttribute(
+      'href',
+      '/products/endogenai'
+    );
+    expect(screen.getByRole('link', { name: 'Explore curriculum and content' })).toHaveAttribute(
+      'href',
+      '/products/cccs'
+    );
+    expect(screen.getByRole('link', { name: 'Read the blog' })).toHaveAttribute('href', '/blog');
   });
 
-  it('renders all product card buttons including EndogenAI', () => {
+  it('uses the same title and description as static metadata', () => {
     renderWithProviders(<ProductsHub />, { route: '/products' });
-    expect(screen.getByTestId('products-card-wcag-series-learn-more-btn')).toBeInTheDocument();
-    expect(screen.getByTestId('products-card-endogenai-learn-more-btn')).toBeInTheDocument();
-    expect(screen.getByTestId('products-card-oss-asaaps-learn-more-btn')).toBeInTheDocument();
-    expect(screen.getByTestId('products-card-cccs-learn-more-btn')).toBeInTheDocument();
-    expect(screen.getByTestId('products-card-blog-learn-more-btn')).toBeInTheDocument();
-  });
+    const meta = screen.getByTestId('metadata');
 
-  it('renders main landmark', () => {
-    renderWithProviders(<ProductsHub />, { route: '/products' });
-    expect(screen.getByRole('main')).toBeInTheDocument();
-  });
-
-  describe('navigation', () => {
-    it('navigates to /products/wcag-series from WCAG card button', () => {
-      renderWithProviders(<ProductsHub />, { route: '/products' });
-      fireEvent.click(screen.getByTestId('products-card-wcag-series-learn-more-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/products/wcag-series');
-    });
-
-    it('navigates to /products/endogenai from EndogenAI card button', () => {
-      renderWithProviders(<ProductsHub />, { route: '/products' });
-      fireEvent.click(screen.getByTestId('products-card-endogenai-learn-more-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/products/endogenai');
-    });
-
-    it('navigates to /products/oss-asaaps from OSS card button', () => {
-      renderWithProviders(<ProductsHub />, { route: '/products' });
-      fireEvent.click(screen.getByTestId('products-card-oss-asaaps-learn-more-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/products/oss-asaaps');
-    });
-
-    it('navigates to /products/cccs from CCCs card button', () => {
-      renderWithProviders(<ProductsHub />, { route: '/products' });
-      fireEvent.click(screen.getByTestId('products-card-cccs-learn-more-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/products/cccs');
-    });
-
-    it('navigates to /blog from Blog card button', () => {
-      renderWithProviders(<ProductsHub />, { route: '/products' });
-      fireEvent.click(screen.getByTestId('products-card-blog-learn-more-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/blog');
-    });
+    expect(meta).toHaveAttribute('data-title', metadata.title);
+    expect(meta).toHaveAttribute('data-description', metadata.description);
   });
 });

@@ -1,87 +1,67 @@
-import { vi } from 'vitest';
-const mockNavigate = vi.fn();
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual('react-router-dom');
-  return { ...actual, useNavigate: () => mockNavigate };
-});
-
-import { screen, fireEvent } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { renderWithProviders } from '../../../utils/__tests__/renderWithProviders';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Services from '../Services';
 import {
   CONSULTING_HEADER,
+  QA_HEADER,
   ASAAPS_HEADER,
   AI_INTEGRATION_HEADER,
-  QA_HEADER,
   MENTORSHIP_HEADER,
-  CCCS_HEADER,
+  OPENCLASSROOMS_HEADER,
   COACHING_HEADER,
-  SOTC_HEADER,
+  CCCS_HEADER,
 } from '../Services';
 
 expect.extend(toHaveNoViolations);
 
 describe('Services', () => {
-  beforeEach(() => {
-    mockNavigate.mockClear();
-  });
-
-  it('renders the main section with services and consulting header', () => {
-    renderWithProviders(<Services />);
-    // Check for the section by id
+  it('renders the service hub heading and consulting overview', () => {
+    renderWithProviders(<Services hub />);
     expect(document.getElementById('services-row')).toBeInTheDocument();
-    // Check for the Consulting heading (h2)
     expect(screen.getByRole('heading', { name: CONSULTING_HEADER, level: 2 })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Digital accessibility services', level: 1 })
+    ).toBeInTheDocument();
   });
 
-  it('renders Consulting section with three sub-items', () => {
-    renderWithProviders(<Services />);
-    // Consulting h2
+  it('renders consulting offers in the proposed priority order', () => {
+    renderWithProviders(<Services hub />);
     expect(screen.getByRole('heading', { name: CONSULTING_HEADER, level: 2 })).toBeInTheDocument();
-    // Three h3 sub-items
+    expect(screen.getByRole('heading', { name: QA_HEADER, level: 3 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: ASAAPS_HEADER, level: 3 })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: AI_INTEGRATION_HEADER, level: 3 })
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: QA_HEADER, level: 3 })).toBeInTheDocument();
   });
 
-  it('renders Mentorship section with three sub-items', () => {
-    renderWithProviders(<Services />);
-    // Mentorship h2
+  it('renders mentoring, learning content, and historical experience without promoting SOTC', () => {
+    renderWithProviders(<Services hub />);
     expect(screen.getByRole('heading', { name: MENTORSHIP_HEADER, level: 2 })).toBeInTheDocument();
-    // Three h3 sub-items (OpenClassrooms is currently hidden)
-    expect(screen.getByRole('heading', { name: CCCS_HEADER, level: 3 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: COACHING_HEADER, level: 3 })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: SOTC_HEADER, level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: CCCS_HEADER, level: 3 })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: OPENCLASSROOMS_HEADER, level: 3 })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/State of the Code/i)).not.toBeInTheDocument();
   });
 
-  it('renders two discovery call CTAs', () => {
-    renderWithProviders(<Services />);
-    // Consulting + Mentorship CTA buttons = 2 total"Schedule a Discovery Call" buttons
-    const buttons = screen.getAllByRole('button', { name: /schedule a discovery call/i });
-    expect(buttons).toHaveLength(2);
-  });
-
-  describe('navigation', () => {
-    it('navigates to /contact?inquiry=consulting from Consulting CTA', () => {
-      renderWithProviders(<Services />);
-      const buttons = screen.getAllByRole('button', { name: /schedule a discovery call/i });
-      fireEvent.click(buttons[0]); // First button is Consulting
-      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=consulting');
-    });
-
-    it('navigates to /contact?inquiry=mentorship from Mentorship CTA', () => {
-      renderWithProviders(<Services />);
-      const buttons = screen.getAllByRole('button', { name: /schedule a discovery call/i });
-      fireEvent.click(buttons[1]); // Second button is Mentorship
-      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=mentorship');
-    });
+  it('puts hiring and project contact first, with descriptive links', () => {
+    renderWithProviders(<Services hub />);
+    expect(
+      screen.getByText(/open to full-time opportunities and contract work/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /get in touch about a role or project/i })
+    ).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
+      'href',
+      '/portfolio'
+    );
   });
 
   it('has no basic accessibility violations', async () => {
-    const { container } = renderWithProviders(<Services />);
+    const { container } = renderWithProviders(<Services hub />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

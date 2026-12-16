@@ -1,32 +1,27 @@
-import { vi } from 'vitest';
-vi.mock('../../../../components/ProductPage/ProductPage', () => ({
-  __esModule: true,
-  default: ({ title, parentCrumb }: { title: string; parentCrumb?: { label: string } }) => (
-    <div data-testid="product-page">
-      {title}
-      {parentCrumb && <span data-testid="parent-crumb">{parentCrumb.label}</span>}
-    </div>
-  ),
-}));
-
 import { screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { renderWithProviders } from '../../../../utils/__tests__/renderWithProviders';
 import SOTCPage from '../SOTCPage';
 
-describe('SOTCPage', () => {
-  it('renders the ProductPage component', () => {
+describe('SOTCPage legacy route', () => {
+  it('retains the route as a neutral legacy page', () => {
     renderWithProviders(<SOTCPage />, { route: '/services/mentorship/sotc' });
-    expect(screen.getByTestId('product-page')).toBeInTheDocument();
+
+    expect(screen.getByTestId('sotc-legacy-page')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'State of the Code: legacy page', level: 1 })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/not currently being promoted/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /join|sign up|interest list/i })
+    ).not.toBeInTheDocument();
   });
 
-  it('passes the correct title', () => {
+  it('links only to current learning resources', () => {
     renderWithProviders(<SOTCPage />, { route: '/services/mentorship/sotc' });
-    expect(screen.getByText('State of the Code (SOTC)')).toBeInTheDocument();
-  });
-
-  it('passes Mentorship as the parent breadcrumb', () => {
-    renderWithProviders(<SOTCPage />, { route: '/services/mentorship/sotc' });
-    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship');
+    expect(screen.getByRole('link', { name: 'the WCAG learning resources' })).toHaveAttribute(
+      'href',
+      '/wcag'
+    );
   });
 });

@@ -312,6 +312,25 @@ describe('Portfolio', () => {
 
   it('welcomes both audiences and has no automated accessibility violations', async () => {
     const { container } = renderPage('/portfolio');
+    await waitFor(() => {
+      expect(document.title).toBe('conor kelly | Digital Accessibility & Software Engineering');
+      expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute(
+        'content',
+        'conor kelly | Digital Accessibility & Software Engineering'
+      );
+      expect(document.querySelector('meta[name="twitter:title"]')).toHaveAttribute(
+        'content',
+        'conor kelly | Digital Accessibility & Software Engineering'
+      );
+      expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        `${HOME_URL}/portfolio`
+      );
+      expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `${HOME_URL}/portfolio`
+      );
+    });
     expect(screen.getByRole('link', { name: 'Nonprofit and social justice' })).toHaveAttribute(
       'href',
       '/portfolio/nonprofit-social-justice'

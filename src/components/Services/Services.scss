@@ -78,6 +78,62 @@
             }
           }
         }
+
+        .services-intro {
+          gap: 1rem;
+          margin-top: 0;
+          padding-bottom: 2rem;
+
+          h1 {
+            font-weight: 700;
+          }
+
+          .services-hiring-focus {
+            max-width: 70ch;
+          }
+
+          .services-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+
+            .btn {
+              width: auto;
+            }
+          }
+        }
+
+        .service-section > h2 {
+          font-weight: 700;
+        }
+
+        .service-area-card {
+          height: 100%;
+          padding: 1.25rem;
+          background-color: $white;
+          border-radius: 0.25rem;
+
+          h3 {
+            font-weight: 700;
+          }
+
+          .learn-more-inline-link,
+          a {
+            display: inline-block;
+            margin-top: 0.75rem;
+            color: $darkBlue;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+          }
+        }
+
+        .services-actions a:not(.btn) {
+          color: $darkBlue;
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 0.15em;
+        }
       }
     }
   }

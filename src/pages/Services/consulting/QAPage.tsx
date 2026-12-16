@@ -2,41 +2,28 @@ import ProductPage from '../../../components/ProductPage/ProductPage';
 import { QA_HEADER, QA_DESC } from '../../../components/Services/Services';
 
 export const QA_WHY =
-  'Most accessibility errors reach production because no one tested with real assistive technology. AccessiTech QA closes that gap. We run manual screen reader tests, systematic WCAG audits, and write fix documentation for the developers who need to act on it — not for compliance reports.';
+  'Accessibility testing helps a team identify barriers in the experiences people use. I review agreed pages, features, or workflows against an agreed standard, such as the Web Content Accessibility Guidelines (WCAG), and document findings in a form your team can use.';
 export const QA_INCLUDED = [
-  'WCAG 2.2 AA compliance audit across all applicable success criteria',
-  'Manual screen reader testing — NVDA (Windows) and VoiceOver (macOS / iOS)',
-  'Automated scanning with axe-core and WAVE',
-  'A clear remediation roadmap with fix specs and priority rankings your developers can act on',
-  'Plain-language executive summary for non-technical stakeholders',
-  'Optional re-audit after remediation to confirm resolution',
-];
-export const QA_EXAMPLES = [
-  {
-    project: 'Accessi.Tech — WCAG 2.2 AA Compliance Sprint',
-    description:
-      'We ran a full audit of the AccessiTech platform — navigation, forms, colour contrast, ARIA landmarks, and keyboard use. We found and resolved 23 WCAG 2.2 AA violations. We also integrated axe-core into CI to catch new issues before they ship.',
-  },
-  {
-    project: 'EndogenAI Workflows — Accessibility QA Review',
-    description:
-      'We reviewed agent documentation templates and web interfaces for screen reader support, keyboard navigation, ARIA patterns, and cognitive load. We delivered a prioritized fix roadmap for the contributor community and the internal engineering team.',
-  },
+  'Review of an agreed set of pages, components, or user journeys against agreed criteria.',
+  'Manual keyboard and assistive-technology checks, with devices and screen readers specified in scope.',
+  'Automated checks where useful, alongside manual testing; automated tools alone cannot establish accessibility.',
+  'Findings that describe barriers, affected experiences, and suggested next steps, with priorities agreed to suit the project.',
+  'Follow-up testing after changes, if included in the engagement.',
 ];
 export const QA_HOW =
-  'QA audit engagements are fixed-scope: we assess your current state, document every violation, and hand off a prioritized roadmap. Pricing is scoped by page-count and test complexity. A re-audit engagement is available separately after remediation is complete.';
+  "Tell me what you are building, the people who use it, and any requirements or deadlines you are working toward. We'll agree on the scope, testing methods, deliverables, and any follow-up before work begins. An evaluation identifies issues within its scope; it is not a guarantee that every barrier has been found or that a product is legally compliant.";
 export const QA_RELATED =
-  'Audit uncovered significant remediation work? An ASaaPs engagement can implement fixes directly. For team training in accessible QA methods — integrating axe in CI, running screen reader tests in sprint cycles — see Mentorship.';
-export const QA_CTA_LABEL = 'Schedule an Audit Call';
-export const QA_META_TITLE = 'Quality Assurance & WCAG Testing | AccessiTech';
+  'If implementation support is also needed, we can discuss accessible design and development. For team learning, see coaching and workshops.';
+export const QA_CTA_LABEL = 'Discuss accessibility testing';
+export const QA_META_TITLE = 'Accessibility Testing & WCAG QA | AccessiTech';
 export const QA_META_DESC =
-  'AccessiTech QA: WCAG 2.2 AA audits, manual NVDA/VoiceOver testing, and developer-ready remediation roadmaps for accessible digital systems.';
+  'Accessibility testing and QA for digital products, combining WCAG-based review, manual checks, and actionable findings.';
 export const QA_GS_LEFT =
-  'Ready to audit your platform for accessibility issues? A QA discovery call lets us scope your content, estimate timeline, and confirm what success looks like for your team.';
+  'If a conversation would help, a call is one optional way to discuss the scope and testing approach.';
 export const QA_GS_RIGHT =
-  "Questions about the audit process, what's included, or how accessibility QA integrates into your workflow? We're happy to discuss before you commit to an engagement.";
-export const QA_GS_LEFT_BTN = 'Schedule an Audit Call';
-export const QA_GS_RIGHT_BTN = 'Send us a message';
+  'Prefer to start in writing? Tell me about the product, the people who use it, and the barriers you want to understand.';
+export const QA_GS_LEFT_BTN = 'Schedule a call (optional)';
+export const QA_GS_RIGHT_BTN = 'Discuss accessibility testing';
 
 const QAPage = () => (
   <ProductPage
@@ -44,15 +31,17 @@ const QAPage = () => (
     overview={QA_DESC}
     whyItExists={QA_WHY}
     included={QA_INCLUDED}
-    examples={QA_EXAMPLES}
     howToUse={QA_HOW}
     relatedServices={QA_RELATED}
     ctaLabel={QA_CTA_LABEL}
-    ctaHref="/contact?inquiry=qa"
+    ctaHref="/contact"
     pathname="services/consulting/qa"
     metaTitle={QA_META_TITLE}
     metaDescription={QA_META_DESC}
-    parentCrumb={{ label: 'Consulting', href: '/services/consulting' }}
+    parentCrumb={{
+      label: 'Accessibility consulting and development',
+      href: '/services/consulting',
+    }}
     getStartedLeftParagraph={QA_GS_LEFT}
     getStartedRightParagraph={QA_GS_RIGHT}
     getStartedLeftButtonLabel={QA_GS_LEFT_BTN}

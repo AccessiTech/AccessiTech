@@ -26,6 +26,9 @@ describe('Contact Page', () => {
   it('renders the contact section', () => {
     renderWithProviders(<Contact />, { route: '/contact' });
     expect(screen.getByRole('heading', { level: 2, name: /get in touch/i })).toBeInTheDocument();
+    expect(
+      screen.getByText(/open to full-time opportunities and contract work/i)
+    ).toBeInTheDocument();
   });
 
   it('renders the page heading', () => {

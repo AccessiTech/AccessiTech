@@ -22,11 +22,11 @@ describe('OpenClassroomsPage', () => {
 
   it('passes the correct title', () => {
     renderWithProviders(<OpenClassroomsPage />, { route: '/services/mentorship/openclassrooms' });
-    expect(screen.getByText('OpenClassrooms Partnership')).toBeInTheDocument();
+    expect(screen.getByText('OpenClassrooms mentorship')).toBeInTheDocument();
   });
 
   it('passes Mentorship as the parent breadcrumb', () => {
     renderWithProviders(<OpenClassroomsPage />, { route: '/services/mentorship/openclassrooms' });
-    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship');
+    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship and training');
   });
 });

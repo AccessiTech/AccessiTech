@@ -6,9 +6,9 @@ import {
 } from '../../../settings/strings';
 
 export const metadata = {
-  title: `OpenClassrooms Partnership | ${ACCESSITECH} Mentorship`,
+  title: `OpenClassrooms Mentorship Experience | conor kelly`,
   description:
-    'OpenClassrooms mentorship for career-switchers: guided projects, code review, and accessible development practice grounded in WCAG and real-world delivery.',
+    "Learn about conor kelly's past OpenClassrooms mentorship supporting learners in web development.",
   canonical: `${HOME_URL}/services/mentorship/openclassrooms`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

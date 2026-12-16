@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Breadcrumb, Button, Col, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import Metadata from '../../components/Metadata/Metadata';
 import { HOME_URL } from '../../settings/strings';
 import {
@@ -12,39 +13,46 @@ import {
   QA_HEADER,
   QA_DESC,
 } from '../../components/Services/Services';
-import GetStartedSection from '../../components/GetStartedSection/GetStartedSection';
 
-export const CONSULTING_META_TITLE = 'Consulting | AccessiTech';
+export const CONSULTING_META_TITLE = 'Accessibility Consulting & Development | AccessiTech';
 export const CONSULTING_META_DESC =
-  'AccessiTech Consulting: accessibility-first software design, agentic AI governance, and WCAG QA for organizations building accountable digital systems.';
+  'Explore accessibility testing, inclusive software design and development, and AI governance work with conor kelly.';
 
 export const ASAAPS_DELIVERABLES = [
-  'WCAG 2.2 AA compliance by design',
-  'Screen-reader tested components (NVDA, VoiceOver)',
-  'Keyboard-navigable interfaces throughout',
-  'Handoff documentation your team can maintain',
+  'Reviewing an interface or design for accessibility considerations',
+  'Developing or improving web interfaces and reusable components',
+  'Addressing identified accessibility barriers in an agreed scope',
+  'Collaborating with your team and documenting relevant decisions',
 ];
 export const AI_INTEGRATION_DELIVERABLES = [
-  'EndogenAI methodology deployment (open source)',
-  'Governance embedded in daily operations',
-  'Audit-ready documentation',
-  'No vendor lock-in',
+  'Considering how AI-enabled workflows affect people',
+  'Clarifying accountability, decision-making, and human review',
+  'Reviewing accessibility in AI-related interfaces and content',
+  'Exploring relevant open-source work such as EndogenAI',
 ];
 export const QA_DELIVERABLES = [
-  'WCAG 2.2 AA compliance audit',
-  'Manual NVDA / VoiceOver testing',
-  'axe-core + WAVE automated scans',
-  'Developer-ready remediation roadmap',
+  'Reviewing an agreed set of pages, components, or user journeys',
+  'Manual keyboard and assistive-technology checks within scope',
+  'Using automated checks alongside manual testing where useful',
+  'Documenting barriers and practical next steps for your team',
 ];
 
 const CONSULTING_AREAS = [
+  {
+    id: 'qa',
+    title: QA_HEADER,
+    description: QA_DESC,
+    deliverables: QA_DELIVERABLES,
+    href: '/services/consulting/qa',
+    linkLabel: 'Explore accessibility testing',
+  },
   {
     id: 'asaaps',
     title: ASAAPS_HEADER,
     description: ASAAPS_DESC,
     deliverables: ASAAPS_DELIVERABLES,
     href: '/services/consulting/asaaps',
-    contactHref: '/contact?inquiry=consulting',
+    linkLabel: 'Explore accessible design and development',
   },
   {
     id: 'ai-integration',
@@ -52,15 +60,7 @@ const CONSULTING_AREAS = [
     description: AI_INTEGRATION_DESC,
     deliverables: AI_INTEGRATION_DELIVERABLES,
     href: '/services/consulting/ai-integration',
-    contactHref: '/contact?inquiry=consulting',
-  },
-  {
-    id: 'qa',
-    title: QA_HEADER,
-    description: QA_DESC,
-    deliverables: QA_DELIVERABLES,
-    href: '/services/consulting/qa',
-    contactHref: '/contact?inquiry=qa',
+    linkLabel: 'Explore AI governance and accessibility',
   },
 ];
 
@@ -115,7 +115,6 @@ const ConsultingPage = () => {
                 <section className="product-overview">
                   <h2>{CONSULTING_HEADER}</h2>
                   <p>{CONSULTING_INTRO}</p>
-                  {/* <CalendlyButton label="Schedule a Discovery Call" /> */}
 
                   <Row>
                     {CONSULTING_AREAS.map(area => (
@@ -142,7 +141,7 @@ const ConsultingPage = () => {
                             onClick={() => navigate(area.href)}
                             data-testid={`consulting-card-${area.id}-learn-more-btn`}
                           >
-                            Learn More
+                            {area.linkLabel}
                           </Button>
                         </div>
                       </Col>
@@ -153,7 +152,19 @@ const ConsultingPage = () => {
             </Row>
             <Row className="getStartedRow">
               <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
-                <GetStartedSection page="consulting" />
+                <section aria-labelledby="consulting-contact">
+                  <h3 id="consulting-contact">Let's talk about the work</h3>
+                  <p>
+                    Hiring for a role or looking for help with a project? I&apos;m open to full-time
+                    opportunities and contract work. Tell me what you need, and we can talk about
+                    the next step.
+                  </p>
+                  <p>
+                    <Link to="/contact">Get in touch</Link>
+                    {' · '}
+                    <Link to="/portfolio">Explore my work</Link>
+                  </p>
+                </section>
               </Col>
             </Row>
           </Col>

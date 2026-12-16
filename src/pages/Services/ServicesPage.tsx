@@ -2,9 +2,9 @@ import Metadata from '../../components/Metadata/Metadata';
 import Services from '../../components/Services/Services';
 import { HOME_URL } from '../../settings/strings';
 
-export const SERVICES_META_TITLE = 'Services | AccessiTech';
+export const SERVICES_META_TITLE = 'Digital Accessibility Services | AccessiTech';
 export const SERVICES_META_DESC =
-  'AccessiTech Services: Consulting and Mentorship for organizations building accessible, accountable digital systems — from AI governance to WCAG compliance.';
+  'Work with conor kelly on accessibility testing, inclusive design and development, mentoring, and related AI governance.';
 
 const ServicesPage = () => (
   <>

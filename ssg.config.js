@@ -58,8 +58,8 @@ export const config = {
     'src/pages/Products/endogenai-meta.ts', // 17: /products/endogenai
     'src/pages/Products/oss-asaaps-meta.ts', // 18: /products/oss-asaaps
     'src/pages/Products/cccs-meta.ts', // 19: /products/cccs
-    'src/App/meta.ts', // 20: /about  (use App meta as fallback; About page <Metadata> component provides the real SEO)
-    'src/App/meta.ts', // 21: /contact
+    'src/pages/About/meta.ts', // 20: /about
+    'src/pages/Contact/meta.ts', // 21: /contact
     ...portfolioPaths.map(portfolioMetadataPath),
   ],
   productionUrlBase: 'https://www.accessi.tech',

@@ -42,6 +42,9 @@ describe('Home', () => {
   it('renders the tagline', () => {
     renderWithProviders(<Home />);
     expect(screen.getByText(TAGLINE)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/open to full-time opportunities and contract work/i).length
+    ).toBeGreaterThan(0);
   });
 
   it('renders WHO and WHY sections', () => {

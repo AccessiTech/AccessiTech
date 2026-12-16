@@ -8,11 +8,26 @@ import { generateSitemap } from './sitemap.js';
 import { portfolioMetadata, portfolioMetadataPath, portfolioPaths } from './portfolio-paths.js';
 import { preparePortfolioPages } from './prepare-portfolio-pages.js';
 
+test('about and contact routes register page-specific static metadata', () => {
+  for (const [route, metadata] of [
+    ['/about', 'src/pages/About/meta.ts'],
+    ['/contact', 'src/pages/Contact/meta.ts'],
+  ]) {
+    const index = config.staticPaths.indexOf(route);
+    assert.ok(index >= 0);
+    assert.equal(config.staticMetaData[index], metadata);
+  }
+});
+
 test('all portfolio routes have matching metadata and sitemap entries', async () => {
   assert.equal(portfolioPaths.length, 35);
   assert.equal(new Set(portfolioPaths).size, 35);
   assert.equal(config.staticPaths.length, config.staticMetaData.length);
   const { sitemap } = generateSitemap();
+  assert.equal(
+    portfolioMetadata('/portfolio').title,
+    'conor kelly | Digital Accessibility & Software Engineering'
+  );
   for (const path of portfolioPaths) {
     const index = config.staticPaths.indexOf(path);
     assert.ok(index >= 0, path);

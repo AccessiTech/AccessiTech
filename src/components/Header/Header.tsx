@@ -114,19 +114,11 @@ function Header() {
                   OpenClassrooms
                 </Link>
               </li>
-              <li className="dropdown-sub-item">
-                <Link
-                  to="/services/mentorship/sotc"
-                  className={pathname === '/services/mentorship/sotc' ? 'active' : ''}
-                >
-                  SOTC
-                </Link>
-              </li>
             </ul>
           </li>
           <li className="nav-dropdown">
             <Link to="/products" className={pathname.startsWith('/products') ? 'active' : ''}>
-              Products
+              Products &amp; Resources
             </Link>
             <ul className="dropdown-menu" aria-label="Products menu">
               <li className="dropdown-sub-item">
@@ -150,7 +142,7 @@ function Header() {
                   to="/products/oss-asaaps"
                   className={pathname === '/products/oss-asaaps' ? 'active' : ''}
                 >
-                  OSS &amp; ASaaPs
+                  Open-source projects
                 </Link>
               </li>
               <li className="dropdown-sub-item">

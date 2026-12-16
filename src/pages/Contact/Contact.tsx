@@ -2,28 +2,21 @@ import { Row, Col, Breadcrumb } from 'react-bootstrap';
 import Metadata from '../../components/Metadata/Metadata';
 import ContactForm from '../../components/ContactForm/ContactForm';
 import CalendlyButton from '../../components/CalendlyButton/CalendlyButton';
-import { HOME_URL } from '../../settings/strings';
+import metadata from './meta';
 
-export const CONTACT_META_TITLE = 'Contact | AccessiTech';
-export const CONTACT_META_DESC =
-  'Get in touch with AccessiTech for consulting, mentorship, or QA services.';
+export const CONTACT_META_TITLE = metadata.title;
+export const CONTACT_META_DESC = metadata.description;
 export const CONTACT_HEADING = 'Get in Touch';
 export const CONTACT_INTRO =
-  "Hiring for a role or looking for help with a project? I'd love to hear from you. You can use the form below or book a call directly.";
-export const CONTACT_CALENDLY_LABEL = 'Prefer to schedule directly? Book a discovery call.';
-
-const contactMetadata = {
-  title: CONTACT_META_TITLE,
-  description: CONTACT_META_DESC,
-  canonical: `${HOME_URL}/contact`,
-};
+  "Hiring for a role or looking for help with a project? I'm open to full-time opportunities and contract work. Email me, use the form below, or schedule a call.";
+export const CONTACT_CALENDLY_LABEL = 'Prefer to schedule directly? Book a call.';
 
 export const Contact = () => {
   return (
     <>
       <Row className="content-row">
         <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
-          <Metadata {...contactMetadata} />
+          <Metadata {...metadata} />
           <main id="main" aria-label="Contact AccessiTech">
             <Breadcrumb className="breadcrumb-container">
               <Breadcrumb.Item href="/">Home</Breadcrumb.Item>

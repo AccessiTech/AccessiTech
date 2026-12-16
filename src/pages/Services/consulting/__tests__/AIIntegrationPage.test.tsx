@@ -48,29 +48,31 @@ describe('AIIntegrationPage', () => {
 
   it('passes the correct title', () => {
     renderWithProviders(<AIIntegrationPage />, { route: '/services/consulting/ai-integration' });
-    expect(screen.getByText('Agentic Intelligence Integration')).toBeInTheDocument();
+    expect(screen.getByText('AI governance and accessibility')).toBeInTheDocument();
   });
 
   it('passes Consulting as the parent breadcrumb', () => {
     renderWithProviders(<AIIntegrationPage />, { route: '/services/consulting/ai-integration' });
-    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Consulting');
+    expect(screen.getByTestId('parent-crumb')).toHaveTextContent(
+      'Accessibility consulting and development'
+    );
   });
 
   it('passes custom GetStartedSection left paragraph', () => {
     renderWithProviders(<AIIntegrationPage />, { route: '/services/consulting/ai-integration' });
-    expect(screen.getByTestId('left-paragraph')).toHaveTextContent(
-      /Evaluating how AI fits into your workflow/
-    );
+    expect(screen.getByTestId('left-paragraph')).toHaveTextContent(/A call is optional/);
   });
 
   it('passes custom GetStartedSection right paragraph', () => {
     renderWithProviders(<AIIntegrationPage />, { route: '/services/consulting/ai-integration' });
-    expect(screen.getByTestId('right-paragraph')).toHaveTextContent(/Questions about governance/);
+    expect(screen.getByTestId('right-paragraph')).toHaveTextContent(/Prefer to start in writing/);
   });
 
   it('passes custom button labels for GetStartedSection', () => {
     renderWithProviders(<AIIntegrationPage />, { route: '/services/consulting/ai-integration' });
-    expect(screen.getByTestId('left-button-label')).toHaveTextContent(/Schedule a Discovery Call/);
-    expect(screen.getByTestId('right-button-label')).toHaveTextContent(/Send us a message/);
+    expect(screen.getByTestId('left-button-label')).toHaveTextContent(
+      /Schedule a call \(optional\)/
+    );
+    expect(screen.getByTestId('right-button-label')).toHaveTextContent(/Discuss your needs/);
   });
 });

@@ -22,11 +22,11 @@ describe('CoachingPage', () => {
 
   it('passes the correct title', () => {
     renderWithProviders(<CoachingPage />, { route: '/services/mentorship/coaching' });
-    expect(screen.getByText('1:1 Coaching and Corporate Workshops')).toBeInTheDocument();
+    expect(screen.getByText('Coaching and workshops')).toBeInTheDocument();
   });
 
   it('passes Mentorship as the parent breadcrumb', () => {
     renderWithProviders(<CoachingPage />, { route: '/services/mentorship/coaching' });
-    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship');
+    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship and training');
   });
 });

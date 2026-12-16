@@ -174,7 +174,7 @@ describe('Header Component', () => {
       expect(screen.getByText('OpenClassrooms').getAttribute('href')).toBe(
         '/services/mentorship/openclassrooms'
       );
-      expect(screen.getByText('SOTC').getAttribute('href')).toBe('/services/mentorship/sotc');
+      expect(screen.queryByText('SOTC')).not.toBeInTheDocument();
     });
 
     it('marks Mentorship active on any /services/mentorship* path', () => {
@@ -198,9 +198,9 @@ describe('Header Component', () => {
       expect(screen.getByText('OpenClassrooms')).toHaveClass('active');
     });
 
-    it('marks SOTC active on its route', () => {
+    it('does not promote State of the Code on its legacy route', () => {
       renderWithRouter(<Header />, '/services/mentorship/sotc');
-      expect(screen.getByText('SOTC')).toHaveClass('active');
+      expect(screen.queryByText('SOTC')).not.toBeInTheDocument();
     });
 
     it('mentorship sub-items have dropdown-sub-item class on their li', () => {
@@ -208,7 +208,6 @@ describe('Header Component', () => {
       expect(screen.getByText('Courses & Content').closest('li')).toHaveClass('dropdown-sub-item');
       expect(screen.getByText('Coaching').closest('li')).toHaveClass('dropdown-sub-item');
       expect(screen.getByText('OpenClassrooms').closest('li')).toHaveClass('dropdown-sub-item');
-      expect(screen.getByText('SOTC').closest('li')).toHaveClass('dropdown-sub-item');
     });
 
     it('applies active class to Services link on /services', () => {
@@ -225,14 +224,16 @@ describe('Header Component', () => {
   describe('Products dropdown', () => {
     it('renders Products as a top-level link to /products', () => {
       renderWithRouter(<Header />, '/blog');
-      expect(screen.getByText('Products').getAttribute('href')).toBe('/products');
+      expect(screen.getByText('Products & Resources').getAttribute('href')).toBe('/products');
     });
 
     it('renders dropdown sub-links for each product page', () => {
       renderWithRouter(<Header />, '/blog');
       expect(screen.getByText('WCAG Series').getAttribute('href')).toBe('/products/wcag-series');
       expect(screen.getByText('EndogenAI').getAttribute('href')).toBe('/products/endogenai');
-      expect(screen.getByText('OSS & ASaaPs').getAttribute('href')).toBe('/products/oss-asaaps');
+      expect(screen.getByText('Open-source projects').getAttribute('href')).toBe(
+        '/products/oss-asaaps'
+      );
       expect(screen.getByText('Curriculum & Content').getAttribute('href')).toBe('/products/cccs');
     });
 
@@ -240,7 +241,9 @@ describe('Header Component', () => {
       renderWithRouter(<Header />, '/blog');
       expect(screen.getByText('WCAG Series').closest('li')).toHaveClass('dropdown-sub-item');
       expect(screen.getByText('EndogenAI').closest('li')).toHaveClass('dropdown-sub-item');
-      expect(screen.getByText('OSS & ASaaPs').closest('li')).toHaveClass('dropdown-sub-item');
+      expect(screen.getByText('Open-source projects').closest('li')).toHaveClass(
+        'dropdown-sub-item'
+      );
       expect(screen.getByText('Curriculum & Content').closest('li')).toHaveClass(
         'dropdown-sub-item'
       );
@@ -253,7 +256,7 @@ describe('Header Component', () => {
 
     it('marks the OSS dropdown item active on /products/oss-asaaps', () => {
       renderWithRouter(<Header />, '/products/oss-asaaps');
-      expect(screen.getByText('OSS & ASaaPs')).toHaveClass('active');
+      expect(screen.getByText('Open-source projects')).toHaveClass('active');
     });
 
     it('marks the CCCs dropdown item active on /products/cccs', () => {

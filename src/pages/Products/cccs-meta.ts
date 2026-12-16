@@ -6,9 +6,9 @@ import {
 } from '../../settings/strings';
 
 export const metadata = {
-  title: `Curriculum & Content Creation (CCCs) | ${ACCESSITECH}`,
+  title: `Accessible Curriculum & Content | ${ACCESSITECH}`,
   description:
-    'Accessible curriculum design and content creation for educators and organizations — structured learning products and accessibility-first branded content.',
+    'Discuss curriculum and content projects that consider accessibility for learners, educators, and teams.',
   canonical: `${HOME_URL}/products/cccs`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

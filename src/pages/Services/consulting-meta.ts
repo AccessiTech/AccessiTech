@@ -6,9 +6,9 @@ import {
 } from '../../settings/strings';
 
 export const metadata = {
-  title: `Accessibility Consulting Services | ${ACCESSITECH}`,
+  title: `Accessibility Consulting & Development | ${ACCESSITECH}`,
   description:
-    'Accessibility-first software design, agentic AI governance, and WCAG QA — consulting engagements for organizations building accountable digital systems.',
+    'Explore accessibility testing, inclusive software design and development, and AI governance work with conor kelly.',
   canonical: `${HOME_URL}/services/consulting`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

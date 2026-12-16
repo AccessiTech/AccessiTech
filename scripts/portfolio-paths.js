@@ -69,7 +69,10 @@ export function portfolioMetadata(path) {
             : project.description;
   }
   return {
-    title: `${title} | conor kelly`,
+    title:
+      path === '/portfolio'
+        ? 'conor kelly | Digital Accessibility & Software Engineering'
+        : `${title} | conor kelly`,
     description,
     canonical: `https://www.accessi.tech${path}`,
   };

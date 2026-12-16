@@ -21,23 +21,27 @@ describe('GetStartedSection', () => {
   describe('Rendering with defaults', () => {
     it('renders the section with heading', () => {
       renderWithProviders(<GetStartedSection page="consulting" />);
-      expect(screen.getByRole('heading', { name: 'Get Started', level: 3 })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: "Let's talk about the work", level: 3 })
+      ).toBeInTheDocument();
     });
 
     it('renders discovery call description and button', () => {
       renderWithProviders(<GetStartedSection page="mentorship" />);
-      expect(
-        screen.getByText(/Ready to explore how this could work for you\?/)
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: /Schedule a Discovery Call/i })
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Prefer to talk directly/)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Schedule a call/i })).toBeInTheDocument();
     });
 
     it('renders message option description and button', () => {
       renderWithProviders(<GetStartedSection page="consulting" />);
-      expect(screen.getByText(/Have questions\?/)).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Send us a message/i })).toBeInTheDocument();
+      expect(
+        screen.getByText(/open to full-time opportunities and contract work/)
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Get in touch/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
+        'href',
+        '/portfolio'
+      );
     });
 
     it('applies correct CSS class based on page prop', () => {
@@ -89,9 +93,7 @@ describe('GetStartedSection', () => {
     it('renders default left paragraph when custom right provided', () => {
       const customRight = 'Only providing right copy';
       renderWithProviders(<GetStartedSection page="test" rightParagraph={customRight} />);
-      expect(
-        screen.getByText(/Ready to explore how this could work for you\?/)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Prefer to talk directly/)).toBeInTheDocument();
       expect(screen.getByText(customRight)).toBeInTheDocument();
     });
 
@@ -99,7 +101,9 @@ describe('GetStartedSection', () => {
       const customLeft = 'Only providing left copy';
       renderWithProviders(<GetStartedSection page="test" leftParagraph={customLeft} />);
       expect(screen.getByText(customLeft)).toBeInTheDocument();
-      expect(screen.getByText(/Have questions\?/)).toBeInTheDocument();
+      expect(
+        screen.getByText(/open to full-time opportunities and contract work/)
+      ).toBeInTheDocument();
     });
   });
 
@@ -112,10 +116,8 @@ describe('GetStartedSection', () => {
 
     it('renders default button labels when not customized', () => {
       renderWithProviders(<GetStartedSection page="test" />);
-      expect(
-        screen.getByRole('button', { name: /Schedule a Discovery Call/i })
-      ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Send us a message/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Schedule a call/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Get in touch/i })).toBeInTheDocument();
     });
   });
 
@@ -174,7 +176,7 @@ describe('GetStartedSection', () => {
 
     it('heading is properly structured with H3', () => {
       renderWithProviders(<GetStartedSection page="mentorship" />);
-      const heading = screen.getByRole('heading', { name: 'Get Started', level: 3 });
+      const heading = screen.getByRole('heading', { name: "Let's talk about the work", level: 3 });
       expect(heading.tagName).toBe('H3');
     });
   });

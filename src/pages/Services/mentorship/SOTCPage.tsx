@@ -1,40 +1,74 @@
-import ProductPage from '../../../components/ProductPage/ProductPage';
-import { SOTC_HEADER, SOTC_DESC } from '../../../components/Services/Services';
+import { Breadcrumb, Col, Row } from 'react-bootstrap';
+import { Link, useNavigate } from 'react-router-dom';
+import Metadata from '../../../components/Metadata/Metadata';
+import { HOME_URL } from '../../../settings/strings';
 
-export const SOTC_WHY =
-  "Collective expertise in accessible systems design doesn't exist in a vacuum — it requires spaces where Disabled Designers and Developers can share knowledge, review each other's work, and set community standards together. SOTC is that space: not a conference, not a course, but an ongoing collaborative practice.";
-export const SOTC_INCLUDED = [
-  'Open community for Disabled Designers and Developers (DDDs)',
-  'Knowledge sharing and peer review of open-source contributions',
-  'Focus on accessible systems design best practices',
-  'Free to participate — open to all',
-  'Coming soon — interest list open now',
-];
-export const SOTC_HOW =
-  "SOTC is in active development. Sign up to be notified when it launches and to share what you'd most want from the community.";
-export const SOTC_RELATED =
-  'Interested in accessible systems design now? Our ASaaPs consulting service and CCCs course library are both available while SOTC is in development.';
-export const SOTC_CTA_LABEL = 'Join the Interest List';
-export const SOTC_META_TITLE = 'State of the Code (SOTC) | AccessiTech';
+export const SOTC_META_TITLE = 'State of the Code — legacy page | AccessiTech';
 export const SOTC_META_DESC =
-  'SOTC: a coming-soon community for Disabled Designers and Developers sharing knowledge and building collective expertise in accessible systems design. Free and open.';
+  'Legacy information page. State of the Code is not currently being promoted as an active program.';
 
-const SOTCPage = () => (
-  <ProductPage
-    title={SOTC_HEADER}
-    overview={SOTC_DESC}
-    whyItExists={SOTC_WHY}
-    included={SOTC_INCLUDED}
-    howToUse={SOTC_HOW}
-    relatedServices={SOTC_RELATED}
-    ctaLabel={SOTC_CTA_LABEL}
-    ctaHref="/contact?inquiry=sotc"
-    pathname="services/mentorship/sotc"
-    metaTitle={SOTC_META_TITLE}
-    metaDescription={SOTC_META_DESC}
-    parentCrumb={{ label: 'Mentorship', href: '/services/mentorship' }}
-    getStartedInquiryParam="mentorship"
-  />
-);
+const SOTCPage = () => {
+  const navigate = useNavigate();
+
+  return (
+    <>
+      <Row className="breadcrumb-row product-page">
+        <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
+          <Metadata
+            title={SOTC_META_TITLE}
+            description={SOTC_META_DESC}
+            canonical={`${HOME_URL}/services/mentorship/sotc`}
+            siteName="AccessiTech"
+            twitterCreator="@accessiT3ch"
+          />
+          <Breadcrumb className="breadcrumb-container">
+            <Breadcrumb.Item
+              href="/"
+              onClick={(event: React.MouseEvent) => {
+                event.preventDefault();
+                navigate('/');
+              }}
+            >
+              Home
+            </Breadcrumb.Item>
+            <Breadcrumb.Item
+              href="/services/mentorship"
+              onClick={(event: React.MouseEvent) => {
+                event.preventDefault();
+                navigate('/services/mentorship');
+              }}
+            >
+              Mentorship and training
+            </Breadcrumb.Item>
+            <Breadcrumb.Item active>State of the Code (legacy page)</Breadcrumb.Item>
+          </Breadcrumb>
+        </Col>
+      </Row>
+      <Row className="content-row">
+        <main
+          id="main"
+          aria-labelledby="sotc-legacy-title"
+          className="product-page"
+          data-testid="sotc-legacy-page"
+        >
+          <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
+            <section className="product-overview">
+              <h1 id="sotc-legacy-title">State of the Code: legacy page</h1>
+              <p>
+                This page is retained as a neutral legacy reference. State of the Code is not
+                currently being promoted, and no launch or participation details are available here.
+                There is no signup or interest list on this page.
+              </p>
+              <p>
+                To explore current learning material, visit{' '}
+                <Link to="/wcag">the WCAG learning resources</Link>.
+              </p>
+            </section>
+          </Col>
+        </main>
+      </Row>
+    </>
+  );
+};
 
 export default SOTCPage;

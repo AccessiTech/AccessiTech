@@ -34,9 +34,12 @@ describe('ConsultingPage hub', () => {
 
   it('renders all three service area cards', () => {
     renderWithProviders(<ConsultingPage />, { route: '/services/consulting' });
+    expect(screen.getByTestId('consulting-card-qa')).toBeInTheDocument();
     expect(screen.getByTestId('consulting-card-asaaps')).toBeInTheDocument();
     expect(screen.getByTestId('consulting-card-ai-integration')).toBeInTheDocument();
-    expect(screen.getByTestId('consulting-card-qa')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Explore accessibility testing' })
+    ).toBeInTheDocument();
   });
 
   describe('navigation', () => {
@@ -58,10 +61,16 @@ describe('ConsultingPage hub', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/services/consulting/qa');
     });
 
-    it('navigates to /contact?inquiry=consulting from message button', () => {
+    it('offers the shared contact and portfolio links', () => {
       renderWithProviders(<ConsultingPage />, { route: '/services/consulting' });
-      fireEvent.click(screen.getByTestId('consulting-hub-message-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=consulting');
+      expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+        'href',
+        '/contact'
+      );
+      expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
+        'href',
+        '/portfolio'
+      );
     });
   });
 });

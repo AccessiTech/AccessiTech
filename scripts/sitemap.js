@@ -182,17 +182,6 @@ export function generateSitemap({
       imageAlt: 'OpenClassrooms Partnership',
       status: 'published',
     },
-    {
-      url: '/services/mentorship/sotc',
-      changefreq: 'monthly',
-      priority: 0.7,
-      title: 'AccessiTech - State of the Code (SOTC)',
-      description:
-        'SOTC: a coming-soon community for Disabled Designers and Developers sharing knowledge and building collective expertise in accessible systems design. Free and open.',
-      image: 'https://www.accessi.tech/assets/images/default.png',
-      imageAlt: 'State of the Code community',
-      status: 'published',
-    },
     // --- Products pages (React-only, not markdown-derived) ---
     {
       url: '/products',
@@ -217,6 +206,14 @@ export function generateSitemap({
       status: 'published',
     },
     {
+      url: '/products/endogenai',
+      changefreq: 'monthly',
+      priority: 0.7,
+      image: 'https://www.accessi.tech/assets/images/default.png',
+      imageAlt: 'AccessiTech logo',
+      status: 'published',
+    },
+    {
       url: '/products/oss-asaaps',
       changefreq: 'monthly',
       priority: 0.7,
@@ -238,7 +235,15 @@ export function generateSitemap({
       imageAlt: 'Curriculum and Content Creation',
       status: 'published',
     },
-    // --- Contact ---
+    // --- About and contact ---
+    {
+      url: '/about',
+      changefreq: 'monthly',
+      priority: 0.7,
+      image: 'https://www.accessi.tech/assets/images/default.png',
+      imageAlt: 'AccessiTech logo',
+      status: 'published',
+    },
     {
       url: '/contact',
       changefreq: 'yearly',

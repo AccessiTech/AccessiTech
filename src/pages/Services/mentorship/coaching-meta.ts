@@ -6,9 +6,9 @@ import {
 } from '../../../settings/strings';
 
 export const metadata = {
-  title: `1:1 Coaching & Corporate Workshops | ${ACCESSITECH} Mentorship`,
+  title: `Accessibility Coaching & Workshops | ${ACCESSITECH}`,
   description:
-    '1:1 accessibility coaching for career-switchers and corporate workshops for teams — recorded, captioned, and grounded in real accessibility practice.',
+    "Discuss individual accessibility coaching, project feedback, and workshops shaped around your team's learning goals.",
   canonical: `${HOME_URL}/services/mentorship/coaching`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

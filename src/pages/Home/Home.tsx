@@ -3,7 +3,6 @@ import Col from 'react-bootstrap/Col';
 // import SplashSocials from '../../components/SplashSocials/SplashSocials';
 // import { SPLASH_BG } from '../../settings/strings';
 import Services from '../../components/Services/Services';
-import CalendlyButton from '../../components/CalendlyButton/CalendlyButton';
 import './Home.scss';
 import { Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
@@ -31,23 +30,22 @@ export const COPY_FAIL_MESSAGE = 'Unable to copy to clipboard';
 export const PURPOSE_PIC_ALT = 'Image Credit: Urupong from Ghetty Images';
 
 // Tagline
-export const TAGLINE =
-  'Built disabled, not despite it — accessible consulting and development, from websites to AI systems';
+export const TAGLINE = 'conor kelly | Digital Accessibility & Software Engineering';
 
 // WHY
-export const WHY_HEADER = 'Why we exist';
-export const WHY_P1 = `Systems fail at the exact moments they matter most. Think about it: the people most impacted by a broken system are almost always the last ones invited to redesign it. That's not accidental. It's structural. We've seen this for generations—in government services, in healthcare platforms, in everyday software. Now it's happening at scale with AI. The accountability gap is growing, and the people most affected? Still not at the table.`;
+export const WHY_HEADER = 'Accessibility in practice';
+export const WHY_P1 = `I'm conor kelly, a digital accessibility specialist with a background in software engineering and human-centered design. I help teams identify barriers, build accessible digital experiences, and make technology work better for the people who use it.`;
 export const WHY_P2 = ``;
 export const WHY_P3 = ``;
 
 // CTA
-export const CTA_HEADER = 'Ready to close the gap?';
-export const CTA_P1 = `Schedule a 30-minute discovery call to explore how AccessiTech can help your organization build systems designed to be held accountable by the people they affect. We'll discuss your accessibility goals, AI governance needs, and which service line fits best — Consulting or Mentorship.`;
-export const CTA_P2 = `Or send us a message if you're not ready to commit to a call yet. We respond within 24 hours.`;
+export const CTA_HEADER = "Let's work together";
+export const CTA_P1 = `I'm open to full-time opportunities and contract work. Hiring for a role or looking for help with a project? I'd love to hear what you need.`;
+export const CTA_P2 = `Explore my work or get in touch to talk about what your team needs.`;
 
 // WHO
-export const WHO_HEADER = 'Who we are';
-export const WHO_P1 = `From neuroscience labs to EdTech platforms to humanitarian data systems — different sectors, different teams, different stakes. The same gap appeared every time: systems built without genuine consideration for the people who depend on them most. After a career, that pattern isn't an observation. It's a practice foundation.`;
+export const WHO_HEADER = 'About conor and AccessiTech';
+export const WHO_P1 = `AccessiTech is my business and a home for the resources and projects I share with the accessibility and developer communities.`;
 export const WHO_P2 = ``;
 export const WHO_P3 = ``;
 
@@ -55,29 +53,27 @@ export const WHO_P3 = ``;
 export const VISION_P3 = `${WHO_P1} ${WHY_P1}`;
 
 // PRODUCTS
-export const PRODUCTS_HEADER = 'Products';
-export const PRODUCTS_OVERVIEW_P1 = `AccessiTech Products are the public-facing resources, tools, and thought leadership that demonstrate our methodology and build community before client engagements. These are the artifacts that prove accessibility-first design isn't aspirational—it's operational.`;
-export const PRODUCTS_OVERVIEW_P2 = `The WCAG Series offers free educational guides on WCAG 2.2 AA compliance and accessible design patterns. Open Source Software (OSS) and ASaaPs contributions include the EndogenAI methodology and case studies showing the Red Hat model in action—free methodology, paid implementation. AccessiTech CCCs (Courses & Content Creation) provide skillbuilding courses in WCAG compliance, web best practices, and visual/video design, with WCAG 2.2 content completely free and other topics offered as freemium. The Blog is where we publish thought leadership on accessibility, AI governance, disability justice, founder journey reflections, and case studies.`;
-export const PRODUCTS_OVERVIEW_P3 = `Products don't generate direct client revenue—they generate trust, demonstrate credibility, and build the Disabled Designers and Developers (DDDs) community that makes this work sustainable. If Consulting and Mentorship are how we work with you, Products are how we work in public.`;
+export const PRODUCTS_HEADER = 'Products and resources';
+export const PRODUCTS_OVERVIEW_P1 = `AccessiTech is a home for resources and projects I share with the accessibility and developer communities. Explore practical learning material, open-source work, and writing about accessible technology.`;
+export const PRODUCTS_OVERVIEW_P2 = `Explore WCAG learning resources, open-source projects, and articles about accessible technology.`;
+export const PRODUCTS_OVERVIEW_P3 = `For project-based support, explore my services or get in touch.`;
 
 export const WCAG_SERIES_TITLE = 'WCAG Series';
-export const WCAG_SERIES_DESC =
-  'Free educational guides on WCAG 2.2 AA compliance and accessible design patterns.';
-export const OSS_TITLE = 'Open Source Software & ASaaPs';
+export const WCAG_SERIES_DESC = 'Explore articles about WCAG and accessible digital experiences.';
+export const OSS_TITLE = 'Open-source projects';
 export const OSS_DESC =
-  'Open-source contributions including the EndogenAI methodology and case studies showing the Red Hat model in action—free methodology, paid implementation.';
+  'Explore publicly shared projects related to accessibility, software development, and AI-assisted workflows.';
 export const CCCS_TITLE = 'Curriculum & Content Creation';
-export const CCCS_DESC =
-  'Skillbuilding courses in WCAG compliance, web best practices, and visual/video design, with WCAG 2.2 content completely free and other topics offered as freemium.';
+export const CCCS_DESC = 'Discuss accessible curriculum and learning materials for your audience.';
 export const BLOG_TITLE = 'Blog';
 export const BLOG_DESC =
   'Thought leadership on accessibility, AI governance, disability justice, founder journey reflections, and case studies.';
 
 // CONTACT
 export const CONTACT_HEADER = 'Get in touch';
-export const CONTACT_P1 = `Questions about Consulting, Mentorship, or how AccessiTech can help your organization?`;
+export const CONTACT_P1 = `Prefer to talk directly? You can schedule a call.`;
 export const CONTACT_P2 =
-  'All inquiries are routed directly to conor. No triage delay, no junior staff handoff.';
+  "Hiring for a role or looking for help with a project? I'm open to full-time opportunities and contract work. Tell me what you need, and we can talk about the next step.";
 
 export const Home = () => {
   const navigate = useNavigate();
@@ -121,10 +117,12 @@ export const Home = () => {
                 failText={COPY_FAIL_MESSAGE}
               />
               <p>{CTA_P1}</p>
-              <CalendlyButton
-                label="Schedule a Discovery Call"
-                className="btn btn-primary btn-lg"
-              />
+              <Button className="btn btn-primary btn-lg" onClick={() => navigate('/contact')}>
+                Get in touch
+              </Button>{' '}
+              <Button variant="outline-primary" size="lg" onClick={() => navigate('/portfolio')}>
+                Explore my work
+              </Button>
             </Col>
             <Col
               className="purpose-image"

@@ -6,9 +6,9 @@ import {
 } from '../../../settings/strings';
 
 export const metadata = {
-  title: `State of the Code (SOTC) | ${ACCESSITECH}`,
+  title: `State of the Code — legacy page | ${ACCESSITECH}`,
   description:
-    'SOTC: a coming-soon community for Disabled Designers and Developers sharing expertise in accessible systems design. Free and open to join.',
+    'Legacy information page. State of the Code is not currently being promoted as an active program.',
   canonical: `${HOME_URL}/services/mentorship/sotc`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

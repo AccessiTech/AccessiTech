@@ -165,12 +165,14 @@ export function ProjectList({
 
 export function Layout({
   title,
+  metadataTitle,
   description,
   path,
   parent,
   children,
 }: {
   title: string;
+  metadataTitle?: string;
   description: string;
   path: string;
   parent?: 'portfolio' | 'projects';
@@ -180,7 +182,7 @@ export function Layout({
     <Row className="content-row">
       <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
         <Metadata
-          title={`${title} | conor kelly`}
+          title={metadataTitle ?? `${title} | conor kelly`}
           description={description}
           canonical={`${HOME_URL}${path}`}
         />
@@ -213,6 +215,7 @@ export function PortfolioOverview() {
   return (
     <Layout
       title="conor kelly"
+      metadataTitle="conor kelly | Digital Accessibility & Software Engineering"
       description="Digital accessibility specialist, software engineer, and human-centered designer."
       path="/portfolio"
     >
