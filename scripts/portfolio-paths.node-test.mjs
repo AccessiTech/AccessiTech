@@ -20,6 +20,10 @@ test('about and contact routes register page-specific static metadata', () => {
   assert.ok(!config.staticPaths.includes('/services/mentorship/sotc'));
   assert.ok(!config.staticMetaData.includes('src/pages/Services/mentorship/sotc-meta.ts'));
   assert.equal(config.staticMetaData[config.staticPaths.indexOf('/404')], 'src/pages/404/meta.ts');
+  assert.equal(
+    config.staticMetaData[config.staticPaths.indexOf('/sitemap')],
+    'src/pages/Sitemap/meta.ts'
+  );
 });
 
 test('all portfolio routes have matching metadata and sitemap entries', async () => {

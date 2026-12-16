@@ -172,6 +172,11 @@ This will:
 3. Run the static site generator
 4. Output to the `docs/` directory
 
+The footer links to a human-readable `/sitemap` page. Its links are generated from
+`public/sitemap.xml` at build time and are included in the prerendered HTML. Run
+`yarn sitemap` after changing the site's published URLs before a standalone Vite
+build; `yarn build:prod` regenerates the XML before building.
+
 ### GitHub Pages publishing
 
 Use **Settings -> Pages -> Build and deployment -> Source: GitHub Actions** with

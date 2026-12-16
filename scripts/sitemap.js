@@ -255,6 +255,14 @@ export function generateSitemap({
       imageAlt: 'Contact AccessiTech',
       status: 'published',
     },
+    {
+      url: '/sitemap',
+      changefreq: 'monthly',
+      priority: 0.5,
+      image: PUBLIC_IMAGE_DIR + 'default.png',
+      imageAlt: 'AccessiTech logo',
+      status: 'published',
+    },
   ];
   pages.push(
     ...portfolioPaths.map(url => ({

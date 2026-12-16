@@ -64,6 +64,7 @@ describe('generateSitemap', () => {
     expect(sitemap).toContain('<loc>https://mysite.com/blog</loc>');
     expect(sitemap).toContain('<loc>https://mysite.com/wcag</loc>');
     expect(sitemap).toContain('<loc>https://mysite.com/about</loc>');
+    expect(sitemap).toContain('<loc>https://mysite.com/sitemap</loc>');
     expect(sitemap).toContain('<loc>https://mysite.com/products/endogenai</loc>');
     expect(sitemap).not.toContain('<loc>https://mysite.com/services/mentorship/sotc</loc>');
     expect(sitemap).not.toContain('<loc>https://mysite.com/blog1</loc>');

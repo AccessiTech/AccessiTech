@@ -34,6 +34,7 @@ import AIIntegrationPage from '../pages/Services/consulting/AIIntegrationPage';
 import QAPage from '../pages/Services/consulting/QAPage';
 import About from '../pages/About/About';
 import Contact from '../pages/Contact/Contact';
+import Sitemap from '../pages/Sitemap/Sitemap';
 import {
   PortfolioOverview,
   PortfolioFocus,
@@ -109,6 +110,7 @@ export const App = (props: AppProps) => {
     : (lazy(() => import('../pages/Services/consulting/QAPage')) as any);
   const Contact_Route = isSSR ? Contact : (lazy(() => import('../pages/Contact/Contact')) as any);
   const About_Route = isSSR ? About : (lazy(() => import('../pages/About/About')) as any);
+  const Sitemap_Route = isSSR ? Sitemap : (lazy(() => import('../pages/Sitemap/Sitemap')) as any);
 
   const Content = (
     <>
@@ -151,6 +153,7 @@ export const App = (props: AppProps) => {
             <Route path="/products/cccs" element={<CCCs_Route />} />
             <Route path="/about" element={<About_Route />} />
             <Route path="/contact" element={<Contact_Route />} />
+            <Route path="/sitemap" element={<Sitemap_Route />} />
             <Route path="/portfolio" element={<PortfolioOverview />} />
             <Route path="/portfolio/projects" element={<PortfolioCollection />} />
             <Route path="/portfolio/projects/:slug" element={<PortfolioProject />} />
@@ -193,6 +196,7 @@ export const App = (props: AppProps) => {
               <Route path="/products/cccs" element={<CCCs_Route />} />
               <Route path="/about" element={<About_Route />} />
               <Route path="/contact" element={<Contact_Route />} />
+              <Route path="/sitemap" element={<Sitemap_Route />} />
               <Route path="/portfolio" element={<PortfolioOverview />} />
               <Route path="/portfolio/projects" element={<PortfolioCollection />} />
               <Route path="/portfolio/projects/:slug" element={<PortfolioProject />} />

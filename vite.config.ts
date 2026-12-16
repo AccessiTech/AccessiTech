@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig, mergeConfig, PluginOption } from 'vite';
 import react from '@vitejs/plugin-react-swc';
+import { sitemapPagePlugin } from './scripts/sitemap-page-plugin.js';
 
 function BlogHotReload() {
   return {
@@ -43,7 +44,7 @@ function IgnoreScssInTests(): Plugin {
 
 // Basic Vite configuration
 const viteConfig = defineConfig({
-  plugins: [react(), BlogHotReload(), IgnoreScssInTests()],
+  plugins: [react(), sitemapPagePlugin(), BlogHotReload(), IgnoreScssInTests()],
   css: {
     preprocessorOptions: {
       scss: {

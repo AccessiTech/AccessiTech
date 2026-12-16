@@ -172,6 +172,11 @@ function Footer() {
                       {SPONSORED_CONTENT}
                     </Link>
                   </li>
+                  <li className="mb-3">
+                    <Link to="/sitemap" className="text-white">
+                      Sitemap
+                    </Link>
+                  </li>
                 </ul>
               </Col>
             </Row>

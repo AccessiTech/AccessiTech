@@ -31,6 +31,7 @@ export const config = {
     '/products/cccs',
     '/about',
     '/contact',
+    '/sitemap',
     ...portfolioPaths,
   ],
   // staticMetaData is 1:1 indexed with staticPaths — each file provides unique
@@ -58,6 +59,7 @@ export const config = {
     'src/pages/Products/cccs-meta.ts', // /products/cccs
     'src/pages/About/meta.ts', // /about
     'src/pages/Contact/meta.ts', // /contact
+    'src/pages/Sitemap/meta.ts', // /sitemap
     ...portfolioPaths.map(portfolioMetadataPath),
   ],
   productionUrlBase: 'https://www.accessi.tech',
