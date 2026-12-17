@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Breadcrumb, Button, Col, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import Metadata from '../../components/Metadata/Metadata';
 import { HOME_URL } from '../../settings/strings';
 import {
@@ -11,56 +12,45 @@ import {
   COACHING_DESC,
   OPENCLASSROOMS_HEADER,
   OPENCLASSROOMS_DESC,
-  SOTC_HEADER,
-  SOTC_DESC,
 } from '../../components/Services/Services';
-import GetStartedSection from '../../components/GetStartedSection/GetStartedSection';
 
-export const MENTORSHIP_META_TITLE = 'Mentorship | AccessiTech';
+export const MENTORSHIP_META_TITLE = 'Accessibility Mentorship & Training | AccessiTech';
 export const MENTORSHIP_META_DESC =
-  'AccessiTech Mentorship: courses, 1:1 coaching, and corporate workshops for teams and individuals building accessibility into their practice.';
+  'Explore practical accessibility mentoring, workshops, learning content, and conor kelly’s past mentorship experience.';
 
-export const MENTORSHIP_CCCS_DELIVERABLES = [
-  'WCAG 2.2 compliance content (free, no paywall)',
-  'Web accessibility best practices (freemium)',
-  'Visual and video design with open-source tools (freemium)',
-  'Self-paced and cohort-based learning options',
-];
 export const COACHING_DELIVERABLES = [
-  '1:1 mentorship for accessible tech careers',
-  'Half-day to multi-day corporate workshops',
-  'Topics: Agile accessibility, QA testing, disability justice, AI governance',
-  'Closed captions + follow-up resources for all sessions',
+  'Understanding accessibility requirements and how they relate to a project',
+  'Building confidence with keyboard and assistive-technology testing',
+  'Bringing accessibility into design, development, and QA workflows',
+  'Reviewing a project or discussing a career in accessible technology',
+];
+export const CCCS_DELIVERABLES = [
+  'Developing or improving accessible curriculum and learning materials',
+  'Discussing content, formats, and accessibility considerations',
+  'Connecting learning goals with the needs of the intended audience',
 ];
 export const OPENCLASSROOMS_DELIVERABLES = [
-  'Career-switcher mentorship (web dev, UX design, project management)',
-  'Real project work with professional accountability',
-  'OpenClassrooms partnership and curriculum integration',
-  'Grounded in accessible education principles',
-];
-export const SOTC_DELIVERABLES = [
-  'Disabled Designers and Developers (DDDs) community',
-  'Knowledge sharing and best practices exchange',
-  'Open-source contribution reviews',
-  'Collective expertise building in accessible design',
+  'Past mentorship supporting learners studying web development',
+  'Project-based learning and feedback',
+  'Historical experience only; no current OpenClassrooms partnership or enrollment',
 ];
 
 const MENTORSHIP_AREAS = [
-  {
-    id: 'cccs',
-    title: CCCS_HEADER,
-    description: CCCS_DESC,
-    deliverables: MENTORSHIP_CCCS_DELIVERABLES,
-    href: '/services/mentorship/cccs',
-    contactHref: '/contact?inquiry=mentorship',
-  },
   {
     id: 'coaching',
     title: COACHING_HEADER,
     description: COACHING_DESC,
     deliverables: COACHING_DELIVERABLES,
     href: '/services/mentorship/coaching',
-    contactHref: '/contact?inquiry=mentorship',
+    linkLabel: 'Explore coaching and workshops',
+  },
+  {
+    id: 'cccs',
+    title: CCCS_HEADER,
+    description: CCCS_DESC,
+    deliverables: CCCS_DELIVERABLES,
+    href: '/services/mentorship/cccs',
+    linkLabel: 'Explore accessible learning content',
   },
   {
     id: 'openclassrooms',
@@ -68,15 +58,7 @@ const MENTORSHIP_AREAS = [
     description: OPENCLASSROOMS_DESC,
     deliverables: OPENCLASSROOMS_DELIVERABLES,
     href: '/services/mentorship/openclassrooms',
-    contactHref: '/contact?inquiry=mentorship',
-  },
-  {
-    id: 'sotc',
-    title: SOTC_HEADER,
-    description: SOTC_DESC,
-    deliverables: SOTC_DELIVERABLES,
-    href: '/services/mentorship/sotc',
-    contactHref: '/contact?inquiry=mentorship',
+    linkLabel: 'Read about past OpenClassrooms mentorship',
   },
 ];
 
@@ -157,7 +139,7 @@ const MentorshipPage = () => {
                             onClick={() => navigate(area.href)}
                             data-testid={`mentorship-card-${area.id}-learn-more-btn`}
                           >
-                            Learn More
+                            {area.linkLabel}
                           </Button>
                         </div>
                       </Col>
@@ -168,7 +150,19 @@ const MentorshipPage = () => {
             </Row>
             <Row className="getStartedRow">
               <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
-                <GetStartedSection page="mentorship" />
+                <section aria-labelledby="mentorship-contact">
+                  <h3 id="mentorship-contact">Let's talk about the work</h3>
+                  <p>
+                    Hiring for a role or looking for help with a project? I&apos;m open to full-time
+                    opportunities and contract work. Tell me what you need, and we can talk about
+                    the next step.
+                  </p>
+                  <p>
+                    <Link to="/contact">Get in touch</Link>
+                    {' · '}
+                    <Link to="/portfolio">Explore my work</Link>
+                  </p>
+                </section>
               </Col>
             </Row>
           </Col>

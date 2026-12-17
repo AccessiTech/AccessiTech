@@ -16,9 +16,19 @@ import { renderWithProviders } from '../../../utils/__tests__/renderWithProvider
 import Contact from '../Contact';
 
 describe('Contact Page', () => {
+  it('offers the confirmed public email address', () => {
+    renderWithProviders(<Contact />, { route: '/contact' });
+    expect(screen.getByRole('link', { name: 'conor@accessi.tech' })).toHaveAttribute(
+      'href',
+      'mailto:conor@accessi.tech'
+    );
+  });
   it('renders the contact section', () => {
     renderWithProviders(<Contact />, { route: '/contact' });
     expect(screen.getByRole('heading', { level: 2, name: /get in touch/i })).toBeInTheDocument();
+    expect(
+      screen.getByText(/open to full-time opportunities and contract work/i)
+    ).toBeInTheDocument();
   });
 
   it('renders the page heading', () => {

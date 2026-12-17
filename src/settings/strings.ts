@@ -40,13 +40,13 @@ export const HOME_URL = 'https://www.accessi.tech';
 export const IMAGES_BASE_URL = HOME_URL + '/assets/images';
 
 // Helmet Strings
-export const HOME_TITLE = 'Home';
+export const HOME_TITLE = 'conor kelly, Digital Accessibility & Software Engineering';
 export const HOME_DESCRIPTION =
-  'AccessiTech LLC: accessibility auditing, consulting, training, and content creation for design technologists. Open-source tools and content for the community.';
+  'Meet conor kelly, a digital accessibility specialist and software engineer open to full-time opportunities and contract work.';
 export const HOME_CANONICAL = HOME_URL + '/';
 export const BLOG_TITLE = 'Blog';
 export const BLOG_DESCRIPTION =
-  'Actionable guides, policy breakdowns, and lived-experience stories on accessibility from Conor—developer, advocate, and founder of AccessiTech LLC.';
+  'Practical accessibility guides, inclusive design insights, and technology stories from conor kelly, a digital accessibility specialist and software engineer.';
 export const BLOG_CANONICAL = HOME_URL + '/blog';
 export const DISCLOSURES_CANONICAL = HOME_URL + '/disclosures';
 

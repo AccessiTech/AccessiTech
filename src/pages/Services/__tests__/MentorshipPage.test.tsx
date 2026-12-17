@@ -32,12 +32,13 @@ describe('MentorshipPage hub', () => {
     expect(screen.getByTestId('metadata')).toBeInTheDocument();
   });
 
-  it('renders all four mentorship area cards', () => {
+  it('renders current mentorship, learning content, and historical OpenClassrooms only', () => {
     renderWithProviders(<MentorshipPage />, { route: '/services/mentorship' });
-    expect(screen.getByTestId('mentorship-card-cccs')).toBeInTheDocument();
     expect(screen.getByTestId('mentorship-card-coaching')).toBeInTheDocument();
+    expect(screen.getByTestId('mentorship-card-cccs')).toBeInTheDocument();
     expect(screen.getByTestId('mentorship-card-openclassrooms')).toBeInTheDocument();
-    expect(screen.getByTestId('mentorship-card-sotc')).toBeInTheDocument();
+    expect(screen.queryByTestId('mentorship-card-sotc')).not.toBeInTheDocument();
+    expect(screen.queryByText(/State of the Code/i)).not.toBeInTheDocument();
   });
 
   describe('navigation', () => {
@@ -59,16 +60,16 @@ describe('MentorshipPage hub', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/services/mentorship/openclassrooms');
     });
 
-    it('navigates to /services/mentorship/sotc from Learn more', () => {
+    it('offers the shared contact and portfolio links', () => {
       renderWithProviders(<MentorshipPage />, { route: '/services/mentorship' });
-      fireEvent.click(screen.getByTestId('mentorship-card-sotc-learn-more-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/services/mentorship/sotc');
-    });
-
-    it('navigates to /contact?inquiry=mentorship from message button', () => {
-      renderWithProviders(<MentorshipPage />, { route: '/services/mentorship' });
-      fireEvent.click(screen.getByTestId('mentorship-hub-message-btn'));
-      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=mentorship');
+      expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+        'href',
+        '/contact'
+      );
+      expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
+        'href',
+        '/portfolio'
+      );
     });
   });
 });

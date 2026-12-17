@@ -19,7 +19,6 @@ import ASaaPsPage from '../pages/Services/consulting/ASaaPsPage';
 import AIIntegrationPage from '../pages/Services/consulting/AIIntegrationPage';
 import QAPage from '../pages/Services/consulting/QAPage';
 import CoachingPage from '../pages/Services/mentorship/CoachingPage';
-import SOTCPage from '../pages/Services/mentorship/SOTCPage';
 import CCCs from '../pages/Products/CCCs';
 import Contact from '../pages/Contact/Contact';
 import ContactForm from '../components/ContactForm/ContactForm';
@@ -106,56 +105,44 @@ describe('Conversion Pathways — Integration Tests', () => {
       await user.click(messageButton);
       expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=mentorship');
     });
-
-    it('SOTC page message CTA navigates to contact with mentorship inquiry param', async () => {
-      const user = userEvent.setup();
-      renderWithProviders(<SOTCPage />);
-
-      const messageButton = screen.getByTestId('sotc-hub-message-btn');
-      await user.click(messageButton);
-      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=mentorship');
-    });
   });
 
   describe('Product Detail Page CTAs', () => {
-    it('CCCs product page message CTA navigates to contact with general inquiry param', async () => {
-      const user = userEvent.setup();
+    it('CCCs product page links to contact', () => {
       renderWithProviders(<CCCs />);
-
-      const messageButton = screen.getByTestId('cccs-hub-message-btn');
-      await user.click(messageButton);
-      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=general');
+      expect(screen.getByRole('link', { name: 'Discuss a content project' })).toHaveAttribute(
+        'href',
+        '/contact'
+      );
     });
   });
 
   describe('Hub Page CTAs', () => {
-    it('Consulting hub has CalendlyButton CTAs', () => {
+    it('Consulting hub welcomes both hiring and project inquiries', () => {
       renderWithProviders(<ConsultingPage />);
-
-      const calendlyButtons = screen.getAllByTestId('calendly-button');
-      // ConsultingPage has 1 CalendlyButton (in the Get Started section)
-      expect(calendlyButtons.length).toBeGreaterThan(0);
-      expect(calendlyButtons[0]).toHaveTextContent(/Schedule a Discovery Call|calendly/i);
+      expect(
+        screen.getByText(/open to full-time opportunities and contract work/i)
+      ).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+        'href',
+        '/contact'
+      );
     });
 
-    it('has product card buttons that navigate to detail pages', async () => {
-      const user = userEvent.setup();
+    it('has product links to detail pages', () => {
       renderWithProviders(<ProductsHub />);
-
-      // Click WCAG button and verify navigation
-      const wcagBtn = screen.getByTestId('products-card-wcag-series-learn-more-btn');
-      await user.click(wcagBtn);
-      expect(mockNavigate).toHaveBeenCalledWith('/products/wcag-series');
-
-      // Click OSS button and verify navigation
-      const ossBtn = screen.getByTestId('products-card-oss-asaaps-learn-more-btn');
-      await user.click(ossBtn);
-      expect(mockNavigate).toHaveBeenCalledWith('/products/oss-asaaps');
-
-      // Click CCCs button and verify navigation
-      const cccsBtn = screen.getByTestId('products-card-cccs-learn-more-btn');
-      await user.click(cccsBtn);
-      expect(mockNavigate).toHaveBeenCalledWith('/products/cccs');
+      expect(screen.getByRole('link', { name: 'About the series' })).toHaveAttribute(
+        'href',
+        '/products/wcag-series'
+      );
+      expect(screen.getByRole('link', { name: 'Explore open-source work' })).toHaveAttribute(
+        'href',
+        '/products/oss-asaaps'
+      );
+      expect(screen.getByRole('link', { name: 'Explore curriculum and content' })).toHaveAttribute(
+        'href',
+        '/products/cccs'
+      );
     });
   });
 
@@ -231,12 +218,13 @@ describe('Conversion Pathways — Integration Tests', () => {
       expect(calendlyBtn).toHaveTextContent(/prefer to schedule directly/i);
     });
 
-    it('renders CalendlyButton on Consulting hub page', () => {
+    it('offers contact without requiring a call on the Consulting hub', () => {
       renderWithProviders(<ConsultingPage />);
-
-      const calendlyBtns = screen.getAllByTestId('calendly-button');
-      expect(calendlyBtns.length).toBeGreaterThan(0);
-      expect(calendlyBtns[0]).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+        'href',
+        '/contact'
+      );
+      expect(screen.queryByTestId('calendly-button')).not.toBeInTheDocument();
     });
   });
 
@@ -451,29 +439,16 @@ describe('Conversion Pathways — Integration Tests', () => {
       expect(messageButton).toBeInTheDocument();
     });
 
-    it('verifies SOTC service routes to sotc inquiry', () => {
-      renderWithProviders(<SOTCPage />);
-      const messageButton = screen.getByTestId('sotc-hub-message-btn');
-      fireEvent.click(messageButton);
-      expect(messageButton).toBeInTheDocument();
-    });
-
-    it('verifies products hub navigation to product pages', async () => {
-      const user = userEvent.setup();
+    it('verifies products hub links to portfolio and contact', () => {
       renderWithProviders(<ProductsHub />);
-
-      // Clicking product cards should navigate to detail pages
-      const wcagBtn = screen.getByTestId('products-card-wcag-series-learn-more-btn');
-      await user.click(wcagBtn);
-      expect(mockNavigate).toHaveBeenCalledWith('/products/wcag-series');
-
-      const ossBtn = screen.getByTestId('products-card-oss-asaaps-learn-more-btn');
-      await user.click(ossBtn);
-      expect(mockNavigate).toHaveBeenCalledWith('/products/oss-asaaps');
-
-      const cccsBtn = screen.getByTestId('products-card-cccs-learn-more-btn');
-      await user.click(cccsBtn);
-      expect(mockNavigate).toHaveBeenCalledWith('/products/cccs');
+      expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
+        'href',
+        '/portfolio'
+      );
+      expect(screen.getAllByRole('link', { name: 'Get in touch' })[0]).toHaveAttribute(
+        'href',
+        '/contact'
+      );
     });
 
     it('verifies both Calendly and form options available on Contact page', () => {

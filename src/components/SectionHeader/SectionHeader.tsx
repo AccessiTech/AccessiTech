@@ -66,14 +66,17 @@ export const SectionHeader = ({
       break;
   }
 
-  // event handler for button click to copy link to clipboard
-  const handleClick = (e: any) => {
-    e.preventDefault();
-    const url = window.location.href.slice(0, window.location.href.indexOf('#')) + `#${id}`;
+  const handleClick = async () => {
+    const url = `${window.location.href.split('#')[0]}#${id}`;
 
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(url);
-      onSuccess();
+      try {
+        await navigator.clipboard.writeText(url);
+        onSuccess();
+      } catch (err) {
+        console.error('Unable to copy to clipboard', err);
+        onFail();
+      }
       return;
     }
 
@@ -84,8 +87,11 @@ export const SectionHeader = ({
     textArea.focus();
     textArea.select();
     try {
-      document.execCommand('copy');
-      onSuccess();
+      if (document.execCommand('copy')) {
+        onSuccess();
+      } else {
+        onFail();
+      }
     } catch (err) {
       console.error('Unable to copy to clipboard', err);
       onFail();
@@ -94,14 +100,16 @@ export const SectionHeader = ({
   };
 
   return (
-    <a id={`${id}-link`} className="section-anchor" href={`#${id}`} title={title}>
-      {header}
-      <button title={linkTitle || CLICK_TO_COPY} onClick={handleClick}>
+    <div className="section-anchor">
+      <a id={`${id}-link`} href={`#${id}`} title={title}>
+        {header}
+      </a>
+      <button type="button" title={linkTitle || CLICK_TO_COPY} onClick={handleClick}>
         <FaLink aria-hidden="true" title={linkTitle || CLICK_TO_COPY} />
         {showSuccess && <span>{successText || COPY_SUCCESS_MESSAGE}</span>}
         {showFail && <span>{failText || COPY_FAIL_MESSAGE}</span>}
       </button>
-    </a>
+    </div>
   );
 };
 

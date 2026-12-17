@@ -1,11 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import Header, { HEADER, GenericHeaderRow, HeaderRow, HomeHeaderRow } from '../Header';
 import { SKIP_TO_MAIN_CONTENT } from '../../../pages/Home/Home';
 import { COMPANY_TITLE, ROOT } from '../../../settings/strings';
 import { IMAGES_URL } from '../../../settings/env';
 
+expect.extend(toHaveNoViolations);
 // No need to mock SCSS files - they are handled by Vitest configuration
 
 // Mock A11Y component
@@ -38,10 +40,94 @@ describe('Header Component', () => {
     });
   };
 
-  const renderWithRouter = (component: React.ReactNode, initialPath = '/') => {
+  const renderWithRouter = (component: React.ReactNode, initialPath = '/', openMenu = true) => {
     mockLocation(initialPath);
-    return render(<MemoryRouter initialEntries={[initialPath]}>{component}</MemoryRouter>);
+    const result = render(<MemoryRouter initialEntries={[initialPath]}>{component}</MemoryRouter>);
+    if (openMenu) fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    return result;
   };
+
+  describe('Menu interaction', () => {
+    it('starts closed and toggles navigation with an accessible state', () => {
+      renderWithRouter(<Header />, '/', false);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      const navigation = document.getElementById('main-navigation');
+      expect(toggle).toHaveAttribute('aria-controls', 'main-navigation');
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      expect(navigation).not.toBeVisible();
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(navigation).toBeVisible();
+      expect(within(navigation!).getByRole('link', { name: 'Contact' })).toBeVisible();
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      expect(navigation).not.toBeVisible();
+    });
+
+    it('closes on Escape and returns focus to the toggle', () => {
+      renderWithRouter(<Header />);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      screen.getByRole('link', { name: 'Contact' }).focus();
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(toggle).toHaveFocus();
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it.each([
+      ['/blog', 'Blog'],
+      ['/blog', 'Contact'],
+    ])('restores focus after selecting %s navigation link %s', (path, label) => {
+      renderWithRouter(<Header />, path);
+      const link = screen.getByRole('link', { name: label });
+      link.focus();
+      fireEvent.click(link);
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    });
+
+    it('closes when clicking outside or selecting a navigation link', () => {
+      renderWithRouter(<Header />);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      fireEvent.pointerDown(document.body);
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(toggle);
+      fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('stays open for pointer and click events inside the menu that are not links', () => {
+      renderWithRouter(<Header />);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+      fireEvent.pointerDown(navigation);
+      fireEvent.click(navigation);
+      fireEvent.keyDown(document, { key: 'Tab' });
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(navigation).toBeVisible();
+    });
+
+    it('closes when the route changes', () => {
+      const { rerender } = renderWithRouter(<Header />, '/blog');
+      mockLocation('/wcag');
+      rerender(
+        <MemoryRouter initialEntries={['/wcag']}>
+          <Header />
+        </MemoryRouter>
+      );
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    });
+
+    it('has no automated accessibility violations when open', async () => {
+      const { container } = renderWithRouter(<Header />);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+  });
 
   describe('Basic Rendering', () => {
     it('renders with correct aria-label', () => {
@@ -74,6 +160,49 @@ describe('Header Component', () => {
   });
 
   describe('Navigation', () => {
+    it.each([
+      ['/blog/article', 'Blog', true],
+      ['/blogging', 'Blog', false],
+      ['/wcag/1.1.1', 'Learn', true],
+      ['/wcag-extra', 'Learn', false],
+      ['/services/consulting/qa', 'Consulting', true],
+      ['/services/consulting/qa', 'Services', false],
+      ['/products/endogenai', 'Products & Resources', true],
+      ['/about/team', 'About', false],
+    ])('matches %s against %s active state', (path, label, active) => {
+      renderWithRouter(<Header />, path);
+      expect(screen.getByRole('link', { name: label }).classList.contains('active')).toBe(active);
+    });
+
+    it('renders all navigation links from their configured destinations', () => {
+      renderWithRouter(<Header />, '/blog');
+      const expectedLinks: Array<[string, string]> = [
+        ['About', '/about'],
+        ['Portfolio', '/portfolio'],
+        ['Services', '/services'],
+        ['Consulting', '/services/consulting'],
+        ['ASaaPs', '/services/consulting/asaaps'],
+        ['AI Integration', '/services/consulting/ai-integration'],
+        ['QA', '/services/consulting/qa'],
+        ['Mentorship', '/services/mentorship'],
+        ['Courses & Content', '/services/mentorship/cccs'],
+        ['Coaching', '/services/mentorship/coaching'],
+        ['OpenClassrooms', '/services/mentorship/openclassrooms'],
+        ['Products & Resources', '/products'],
+        ['WCAG Series', '/products/wcag-series'],
+        ['EndogenAI', '/products/endogenai'],
+        ['Open-source projects', '/products/oss-asaaps'],
+        ['Curriculum & Content', '/products/cccs'],
+        ['Learn', '/wcag'],
+        ['Blog', '/blog'],
+        ['Contact', '/contact'],
+      ];
+
+      expectedLinks.forEach(([label, href]) => {
+        expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+      });
+    });
+
     it('shows navigation on home page', () => {
       renderWithRouter(<Header />, '/');
       expect(screen.getByLabelText('Main navigation')).toBeInTheDocument();
@@ -174,7 +303,7 @@ describe('Header Component', () => {
       expect(screen.getByText('OpenClassrooms').getAttribute('href')).toBe(
         '/services/mentorship/openclassrooms'
       );
-      expect(screen.getByText('SOTC').getAttribute('href')).toBe('/services/mentorship/sotc');
+      expect(screen.queryByText('SOTC')).not.toBeInTheDocument();
     });
 
     it('marks Mentorship active on any /services/mentorship* path', () => {
@@ -198,9 +327,9 @@ describe('Header Component', () => {
       expect(screen.getByText('OpenClassrooms')).toHaveClass('active');
     });
 
-    it('marks SOTC active on its route', () => {
+    it('does not promote State of the Code on its legacy route', () => {
       renderWithRouter(<Header />, '/services/mentorship/sotc');
-      expect(screen.getByText('SOTC')).toHaveClass('active');
+      expect(screen.queryByText('SOTC')).not.toBeInTheDocument();
     });
 
     it('mentorship sub-items have dropdown-sub-item class on their li', () => {
@@ -208,7 +337,6 @@ describe('Header Component', () => {
       expect(screen.getByText('Courses & Content').closest('li')).toHaveClass('dropdown-sub-item');
       expect(screen.getByText('Coaching').closest('li')).toHaveClass('dropdown-sub-item');
       expect(screen.getByText('OpenClassrooms').closest('li')).toHaveClass('dropdown-sub-item');
-      expect(screen.getByText('SOTC').closest('li')).toHaveClass('dropdown-sub-item');
     });
 
     it('applies active class to Services link on /services', () => {
@@ -225,14 +353,16 @@ describe('Header Component', () => {
   describe('Products dropdown', () => {
     it('renders Products as a top-level link to /products', () => {
       renderWithRouter(<Header />, '/blog');
-      expect(screen.getByText('Products').getAttribute('href')).toBe('/products');
+      expect(screen.getByText('Products & Resources').getAttribute('href')).toBe('/products');
     });
 
     it('renders dropdown sub-links for each product page', () => {
       renderWithRouter(<Header />, '/blog');
       expect(screen.getByText('WCAG Series').getAttribute('href')).toBe('/products/wcag-series');
       expect(screen.getByText('EndogenAI').getAttribute('href')).toBe('/products/endogenai');
-      expect(screen.getByText('OSS & ASaaPs').getAttribute('href')).toBe('/products/oss-asaaps');
+      expect(screen.getByText('Open-source projects').getAttribute('href')).toBe(
+        '/products/oss-asaaps'
+      );
       expect(screen.getByText('Curriculum & Content').getAttribute('href')).toBe('/products/cccs');
     });
 
@@ -240,7 +370,9 @@ describe('Header Component', () => {
       renderWithRouter(<Header />, '/blog');
       expect(screen.getByText('WCAG Series').closest('li')).toHaveClass('dropdown-sub-item');
       expect(screen.getByText('EndogenAI').closest('li')).toHaveClass('dropdown-sub-item');
-      expect(screen.getByText('OSS & ASaaPs').closest('li')).toHaveClass('dropdown-sub-item');
+      expect(screen.getByText('Open-source projects').closest('li')).toHaveClass(
+        'dropdown-sub-item'
+      );
       expect(screen.getByText('Curriculum & Content').closest('li')).toHaveClass(
         'dropdown-sub-item'
       );
@@ -253,7 +385,7 @@ describe('Header Component', () => {
 
     it('marks the OSS dropdown item active on /products/oss-asaaps', () => {
       renderWithRouter(<Header />, '/products/oss-asaaps');
-      expect(screen.getByText('OSS & ASaaPs')).toHaveClass('active');
+      expect(screen.getByText('Open-source projects')).toHaveClass('active');
     });
 
     it('marks the CCCs dropdown item active on /products/cccs', () => {

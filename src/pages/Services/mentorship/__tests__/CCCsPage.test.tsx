@@ -22,11 +22,11 @@ describe('CCCsPage', () => {
 
   it('passes the correct title', () => {
     renderWithProviders(<CCCsPage />, { route: '/services/mentorship/cccs' });
-    expect(screen.getByText('Course and Content Creation (CCCs)')).toBeInTheDocument();
+    expect(screen.getByText('Accessible learning content')).toBeInTheDocument();
   });
 
   it('passes Mentorship as the parent breadcrumb', () => {
     renderWithProviders(<CCCsPage />, { route: '/services/mentorship/cccs' });
-    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship');
+    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Mentorship and training');
   });
 });

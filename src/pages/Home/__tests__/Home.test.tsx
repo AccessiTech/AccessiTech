@@ -16,9 +16,14 @@ vi.mock('../../../components/Services/Services', () => ({
   default: () => <div data-testid="services" />,
 }));
 
-import { screen, fireEvent } from '@testing-library/react';
+import { screen, fireEvent, within } from '@testing-library/react';
 import { renderWithProviders } from '../../../utils/__tests__/renderWithProviders';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import {
+  PURPOSE_PIC_SIZES,
+  PURPOSE_PIC_SRCSET,
+  PURPOSE_PIC_URL_1024,
+} from '../../../settings/settings';
 expect.extend(toHaveNoViolations);
 
 describe('Home', () => {
@@ -42,6 +47,9 @@ describe('Home', () => {
   it('renders the tagline', () => {
     renderWithProviders(<Home />);
     expect(screen.getByText(TAGLINE)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/open to full-time opportunities and contract work/i).length
+    ).toBeGreaterThan(0);
   });
 
   it('renders WHO and WHY sections', () => {
@@ -60,6 +68,16 @@ describe('Home', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
   });
 
+  it('uses the configured responsive portrait sources', () => {
+    renderWithProviders(<Home />);
+    const portrait = screen.getByRole('img', {
+      name: /conor looking into the camera and smiling/i,
+    });
+    expect(portrait).toHaveAttribute('src', PURPOSE_PIC_URL_1024);
+    expect(portrait).toHaveAttribute('srcset', PURPOSE_PIC_SRCSET);
+    expect(portrait).toHaveAttribute('sizes', PURPOSE_PIC_SIZES);
+  });
+
   it('renders Products section with two product card buttons', () => {
     renderWithProviders(<Home />);
     expect(screen.getByText(PRODUCTS_HEADER)).toBeInTheDocument();
@@ -75,6 +93,17 @@ describe('Home', () => {
   });
 
   describe('navigation', () => {
+    it.each([
+      ['Get in touch', '/contact'],
+      ['Explore my work', '/portfolio'],
+    ])('navigates to %s from the primary CTA', (label, destination) => {
+      renderWithProviders(<Home />);
+      const section = document.getElementById('cta-section');
+      expect(section).not.toBeNull();
+      fireEvent.click(within(section!).getByRole('button', { name: label }));
+      expect(mockNavigate).toHaveBeenCalledWith(destination);
+    });
+
     it('navigates to /products/wcag-series from WCAG product button', () => {
       renderWithProviders(<Home />);
       fireEvent.click(screen.getByTestId('product-card-btn-wcag'));

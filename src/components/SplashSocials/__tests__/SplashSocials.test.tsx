@@ -12,6 +12,7 @@ describe('SplashSocials', () => {
 
   it('renders all social media links with correct hrefs and accessible names', () => {
     renderWithProviders(<SplashSocials />);
+    expect(screen.queryByRole('link', { name: /fiverr/i })).not.toBeInTheDocument();
     // Example: update selectors and expected hrefs/names as needed
     const socials = [
       { name: /twitter|x/i, href: /twitter\.com|x\.com/ },

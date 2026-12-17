@@ -10,7 +10,6 @@ import {
   // YOUTUBE_LABEL,
   REDDIT_URL,
   GITHUB_ORG_URL,
-  FIVERR_URL,
   DARK_BLUE,
   // TWITCH_URL,
 } from '../../settings/strings';
@@ -21,7 +20,6 @@ export const TWITTER_LABEL = 'AccessiTech on Twitter';
 export const LINKEDIN_LABEL = 'AccessiTech on LinkedIn';
 export const REDDIT_LABEL = 'AccessiTech on Reddit';
 export const GITHUB_LABEL = 'AccessiTech on GitHub';
-export const FIVERR_LABEL = 'AccessiTech on Fiverr';
 
 function SplashSocials() {
   const isSimplifiedView = useIsSimplified();
@@ -50,16 +48,6 @@ function SplashSocials() {
           target={TARGET_BLANK}
         />
       </li>*/}
-        <li>
-          <SocialIcon
-            label={FIVERR_LABEL}
-            network="facebook"
-            url={FIVERR_URL}
-            fgColor={iconColor}
-            bgColor={TRANSPARENT}
-            target={TARGET_BLANK}
-          />
-        </li>
         <li>
           <SocialIcon
             label={LINKEDIN_LABEL}

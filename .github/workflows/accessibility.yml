@@ -35,12 +35,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libatk-bridge2.0-0 libgtk-3-0 libgbm-dev libnss3 libxss1
 
-      - name: Install Google Chrome
+      - name: Verify runner Chrome
         run: |
-          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-          sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
+          test -x /usr/bin/google-chrome-stable
+          /usr/bin/google-chrome-stable --version
 
       - name: Run Pa11y accessibility tests
         run: yarn pa11y-ci --sitemap http://localhost:4173/sitemap.xml --sitemap-find "https://www.accessi.tech" --sitemap-replace "http://localhost:4173"

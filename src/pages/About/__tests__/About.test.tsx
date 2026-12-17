@@ -1,85 +1,39 @@
-import { vi } from 'vitest';
-
-vi.mock('../../../components/GetStartedSection/GetStartedSection', () => ({
-  __esModule: true,
-  default: ({
-    leftParagraph,
-    rightParagraph,
-  }: {
-    leftParagraph?: string;
-    rightParagraph?: string;
-  }) => (
-    <section data-testid="get-started-section">
-      <h3>Get Started</h3>
-      {leftParagraph && <p>{leftParagraph}</p>}
-      {rightParagraph && <p>{rightParagraph}</p>}
-    </section>
-  ),
-}));
-
-vi.mock('../../../components/Metadata/Metadata', () => ({
-  __esModule: true,
-  default: () => null,
-}));
-
 import { screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '../../../utils/__tests__/renderWithProviders';
 import About from '../About';
 
+expect.extend(toHaveNoViolations);
+
 describe('About', () => {
-  it('renders without crashing', () => {
+  it('presents the approved practitioner-first story and availability', () => {
     renderWithProviders(<About />, { route: '/about' });
-    expect(screen.getByRole('main')).toBeInTheDocument();
-  });
-
-  it('main element has aria-label "About the Founder"', () => {
-    renderWithProviders(<About />, { route: '/about' });
-    expect(screen.getByRole('main', { name: 'About the Founder' })).toBeInTheDocument();
-  });
-
-  it('renders The Two Decades of Work heading', () => {
-    renderWithProviders(<About />, { route: '/about' });
+    expect(screen.getByRole('main', { name: 'About conor' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'About conor' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'The Two Decades of Work: One Consistent Pattern' })
+      screen.getByRole('heading', { name: 'Why accessibility matters to me' })
     ).toBeInTheDocument();
-  });
-
-  it('renders The Break That Rebuilt the Work heading', () => {
-    renderWithProviders(<About />, { route: '/about' });
     expect(
-      screen.getByRole('heading', { name: 'The Break That Rebuilt the Work' })
+      screen.getByRole('heading', { name: 'AccessiTech and the work ahead' })
     ).toBeInTheDocument();
-  });
-
-  it('renders Nothing About Us Without Us heading', () => {
-    renderWithProviders(<About />, { route: '/about' });
     expect(
-      screen.getByRole('heading', { name: 'Nothing About Us Without Us' })
+      screen.getByText(/diagnosed with Psoriatic Arthritis in my early 20s/)
+    ).toHaveTextContent('A flare in 2020');
+    expect(
+      screen.getByText(/open to full-time opportunities and contract work/)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/24-hour response/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
+      'href',
+      '/portfolio'
+    );
+    expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   });
 
-  it('renders exactly two pull-quote blockquote elements', () => {
-    renderWithProviders(<About />, { route: '/about' });
-    const blockquotes = screen.getAllByRole('blockquote');
-    expect(blockquotes.length).toBe(2);
-  });
-
-  it('renders the founder signature containing "conor kelly"', () => {
-    renderWithProviders(<About />, { route: '/about' });
-    const signature = screen.getByText(/founder & CEO/i);
-    expect(signature).toBeInTheDocument();
-    expect(signature).toHaveTextContent('conor kelly');
-  });
-
-  it('renders the GetStartedSection component', () => {
-    renderWithProviders(<About />, { route: '/about' });
-    expect(screen.getByTestId('get-started-section')).toBeInTheDocument();
-  });
-
-  it('renders breadcrumb with Home link and active About item', () => {
-    renderWithProviders(<About />, { route: '/about' });
-    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
-    expect(screen.getByText('About')).toBeInTheDocument();
+  it('has no automated accessibility violations', async () => {
+    const { container } = renderWithProviders(<About />, { route: '/about' });
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

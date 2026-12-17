@@ -6,9 +6,9 @@ import {
 } from '../../settings/strings';
 
 export const metadata = {
-  title: `WCAG Series | ${ACCESSITECH}`,
+  title: `WCAG Learning Resources | ${ACCESSITECH}`,
   description:
-    'Free WCAG 2.2 AA checklists and accessible design pattern guides — plain-language resources for developers and teams building compliant digital products.',
+    'Explore AccessiTech articles explaining the Web Content Accessibility Guidelines and accessible digital design.',
   canonical: `${HOME_URL}/products/wcag-series`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

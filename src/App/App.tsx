@@ -29,12 +29,18 @@ import MentorshipPage from '../pages/Services/MentorshipPage';
 import CCCsPage from '../pages/Services/mentorship/CCCsPage';
 import CoachingPage from '../pages/Services/mentorship/CoachingPage';
 import OpenClassroomsPage from '../pages/Services/mentorship/OpenClassroomsPage';
-import SOTCPage from '../pages/Services/mentorship/SOTCPage';
 import ASaaPsPage from '../pages/Services/consulting/ASaaPsPage';
 import AIIntegrationPage from '../pages/Services/consulting/AIIntegrationPage';
 import QAPage from '../pages/Services/consulting/QAPage';
 import About from '../pages/About/About';
 import Contact from '../pages/Contact/Contact';
+import Sitemap from '../pages/Sitemap/Sitemap';
+import {
+  PortfolioOverview,
+  PortfolioFocus,
+  PortfolioCollection,
+  PortfolioProject,
+} from '../pages/Portfolio/Portfolio';
 
 export interface AppProps {
   path?: string;
@@ -93,9 +99,6 @@ export const App = (props: AppProps) => {
   const OpenClassroomsPage_Route = isSSR
     ? OpenClassroomsPage
     : (lazy(() => import('../pages/Services/mentorship/OpenClassroomsPage')) as any);
-  const SOTCPage_Route = isSSR
-    ? SOTCPage
-    : (lazy(() => import('../pages/Services/mentorship/SOTCPage')) as any);
   const ASaaPsPage_Route = isSSR
     ? ASaaPsPage
     : (lazy(() => import('../pages/Services/consulting/ASaaPsPage')) as any);
@@ -107,6 +110,7 @@ export const App = (props: AppProps) => {
     : (lazy(() => import('../pages/Services/consulting/QAPage')) as any);
   const Contact_Route = isSSR ? Contact : (lazy(() => import('../pages/Contact/Contact')) as any);
   const About_Route = isSSR ? About : (lazy(() => import('../pages/About/About')) as any);
+  const Sitemap_Route = isSSR ? Sitemap : (lazy(() => import('../pages/Sitemap/Sitemap')) as any);
 
   const Content = (
     <>
@@ -142,7 +146,6 @@ export const App = (props: AppProps) => {
               path="/services/mentorship/openclassrooms"
               element={<OpenClassroomsPage_Route />}
             />
-            <Route path="/services/mentorship/sotc" element={<SOTCPage_Route />} />
             <Route path="/products" element={<ProductsHub_Route />} />
             <Route path="/products/wcag-series" element={<WCAGSeries_Route />} />
             <Route path="/products/endogenai" element={<EndogenAI_Route />} />
@@ -150,6 +153,11 @@ export const App = (props: AppProps) => {
             <Route path="/products/cccs" element={<CCCs_Route />} />
             <Route path="/about" element={<About_Route />} />
             <Route path="/contact" element={<Contact_Route />} />
+            <Route path="/sitemap" element={<Sitemap_Route />} />
+            <Route path="/portfolio" element={<PortfolioOverview />} />
+            <Route path="/portfolio/projects" element={<PortfolioCollection />} />
+            <Route path="/portfolio/projects/:slug" element={<PortfolioProject />} />
+            <Route path="/portfolio/:focus" element={<PortfolioFocus />} />
             <Route path="*" element={<NotFound_Route />} />
           </Routes>
         ) : (
@@ -181,7 +189,6 @@ export const App = (props: AppProps) => {
                 path="/services/mentorship/openclassrooms"
                 element={<OpenClassroomsPage_Route />}
               />
-              <Route path="/services/mentorship/sotc" element={<SOTCPage_Route />} />
               <Route path="/products" element={<ProductsHub_Route />} />
               <Route path="/products/wcag-series" element={<WCAGSeries_Route />} />
               <Route path="/products/endogenai" element={<EndogenAI_Route />} />
@@ -189,6 +196,11 @@ export const App = (props: AppProps) => {
               <Route path="/products/cccs" element={<CCCs_Route />} />
               <Route path="/about" element={<About_Route />} />
               <Route path="/contact" element={<Contact_Route />} />
+              <Route path="/sitemap" element={<Sitemap_Route />} />
+              <Route path="/portfolio" element={<PortfolioOverview />} />
+              <Route path="/portfolio/projects" element={<PortfolioCollection />} />
+              <Route path="/portfolio/projects/:slug" element={<PortfolioProject />} />
+              <Route path="/portfolio/:focus" element={<PortfolioFocus />} />
               <Route path="*" element={<NotFound_Route />} />
             </Routes>
           </Suspense>

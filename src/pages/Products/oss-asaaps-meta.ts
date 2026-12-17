@@ -6,9 +6,9 @@ import {
 } from '../../settings/strings';
 
 export const metadata = {
-  title: `Open-Source Accessibility Tools & ASaaPs | ${ACCESSITECH}`,
+  title: `Open-Source Accessibility & Technology Projects | ${ACCESSITECH}`,
   description:
-    'Open-source ASaaP frameworks and accessibility tools from AccessiTech — free methodology, open implementation guides, and paid support available.',
+    "Explore AccessiTech's open-source work and related projects in accessible technology and AI-assisted workflows.",
   canonical: `${HOME_URL}/products/oss-asaaps`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

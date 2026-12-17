@@ -12,14 +12,13 @@ interface GetStartedSectionProps {
   rightButtonLabel?: string;
 }
 
-const DEFAULT_LEFT_PARAGRAPH =
-  'Ready to explore how this could work for you? Schedule a discovery call with no commitment required.';
+const DEFAULT_LEFT_PARAGRAPH = 'Prefer to talk directly? You can schedule a call.';
 
 const DEFAULT_RIGHT_PARAGRAPH =
-  'Have questions? Send us a message and our team will get back to you shortly.';
+  "Hiring for a role or looking for help with a project? I'm open to full-time opportunities and contract work. Tell me what you need, and we can talk about the next step.";
 
-const DEFAULT_LEFT_BUTTON = 'Schedule a Discovery Call';
-const DEFAULT_RIGHT_BUTTON = 'Send us a message';
+const DEFAULT_LEFT_BUTTON = 'Schedule a call';
+const DEFAULT_RIGHT_BUTTON = 'Get in touch';
 
 const GetStartedSection: React.FC<GetStartedSectionProps> = ({
   page,
@@ -33,12 +32,8 @@ const GetStartedSection: React.FC<GetStartedSectionProps> = ({
 
   return (
     <section className={`product-next-steps ${page}`}>
-      <h3 className="w-100">Get Started</h3>
+      <h3 className="w-100">Let&apos;s talk about the work</h3>
       <Row>
-        <Col className="mt-4 mt-md-0">
-          <p>{leftParagraph}</p>
-          <CalendlyButton label={leftButtonLabel} className="mb-4 w-100" />
-        </Col>
         <Col className="mt-4 mt-md-0">
           <p>{rightParagraph}</p>
           <Button
@@ -48,6 +43,10 @@ const GetStartedSection: React.FC<GetStartedSectionProps> = ({
           >
             {rightButtonLabel}
           </Button>
+        </Col>
+        <Col className="mt-4 mt-md-0">
+          <p>{leftParagraph}</p>
+          <CalendlyButton label={leftButtonLabel} className="mb-4 w-100" />
         </Col>
       </Row>
     </section>

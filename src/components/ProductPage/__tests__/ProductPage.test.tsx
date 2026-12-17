@@ -28,8 +28,9 @@ describe('ProductPage', () => {
 
   it('renders GetStartedSection with default copy when no custom props provided', () => {
     renderWithProviders(<ProductPage {...defaultProps} />);
-    // GetStartedSection defaults include "Ready to explore" text
-    expect(screen.getByText(/Ready to explore how this could work for you/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/open to full-time opportunities and contract work/i)
+    ).toBeInTheDocument();
   });
 
   it('renders GetStartedSection with custom copy when props provided', () => {

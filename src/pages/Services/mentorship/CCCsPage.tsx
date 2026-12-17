@@ -2,22 +2,20 @@ import ProductPage from '../../../components/ProductPage/ProductPage';
 import { CCCS_HEADER, CCCS_DESC } from '../../../components/Services/Services';
 
 export const CCCS_MENTORSHIP_WHY =
-  "Accessibility education shouldn't require a budget. AccessiTech's course library keeps WCAG 2.2 content free as a community resource — because the baseline for inclusive design should be universally accessible, not gatekept behind a subscription.";
+  'Good learning material gives people more ways to understand and participate. I can discuss curriculum and content projects for organizations, educators, and teams that want to consider accessibility in their learning materials.';
 export const CCCS_MENTORSHIP_INCLUDED = [
-  'WCAG 2.2 compliance content — completely free, no account required',
-  'Web accessibility best practices — freemium self-paced modules',
-  'Visual and video design using free and open-source tools — freemium',
-  'Structured cohort options for team learning',
-  'All content with closed captions and accessible formatting',
+  'Discussing learning goals, the audience, and existing materials.',
+  'Considering content formats and accessibility needs.',
+  'Scoping curriculum and learning-content work around the project.',
 ];
 export const CCCS_MENTORSHIP_HOW =
-  'WCAG Series content is free and publicly available at Accessi.Tech/wcag. Freemium content is available with a free account. Corporate cohort licensing is available — contact us to discuss options.';
+  'Bring a learning goal, an audience, or existing material you want to improve. Together we can discuss the content, formats, accessibility considerations, and scope of the work.';
 export const CCCS_MENTORSHIP_RELATED =
-  'Want hands-on support alongside the courses? 1:1 Coaching pairs well with CCCs for individuals navigating career transitions. Corporate teams can combine CCCs with a Workshop engagement for a blended learning program.';
-export const CCCS_MENTORSHIP_CTA_LABEL = 'Explore Mentorship Options';
-export const CCCS_MENTORSHIP_META_TITLE = 'Courses & Content (CCCs) | AccessiTech Mentorship';
+  'Looking for material to explore now? Visit WCAG learning resources. For a project-based content engagement, see accessible curriculum and content.';
+export const CCCS_MENTORSHIP_CTA_LABEL = 'Discuss learning content';
+export const CCCS_MENTORSHIP_META_TITLE = 'Accessible Learning Content | AccessiTech';
 export const CCCS_MENTORSHIP_META_DESC =
-  "AccessiTech's course library covers WCAG 2.2 compliance, web accessibility best practices, and accessible design — free and freemium content for individuals and teams.";
+  "Discuss accessible curriculum and learning materials, or explore AccessiTech's WCAG learning resources.";
 
 const CCCsPage = () => (
   <ProductPage
@@ -28,12 +26,16 @@ const CCCsPage = () => (
     howToUse={CCCS_MENTORSHIP_HOW}
     relatedServices={CCCS_MENTORSHIP_RELATED}
     ctaLabel={CCCS_MENTORSHIP_CTA_LABEL}
-    ctaHref="/contact?inquiry=mentorship"
+    ctaHref="/contact"
     pathname="services/mentorship/cccs"
     metaTitle={CCCS_MENTORSHIP_META_TITLE}
     metaDescription={CCCS_MENTORSHIP_META_DESC}
-    parentCrumb={{ label: 'Mentorship', href: '/services/mentorship' }}
+    parentCrumb={{ label: 'Mentorship and training', href: '/services/mentorship' }}
     getStartedInquiryParam="mentorship"
+    getStartedLeftParagraph="A call is optional if you would like to discuss a learning goal, audience, or existing material."
+    getStartedRightParagraph="Prefer to start in writing? Tell me about the people who will use the learning content and what you have in mind."
+    getStartedLeftButtonLabel="Schedule a call (optional)"
+    getStartedRightButtonLabel="Discuss learning content"
   />
 );
 

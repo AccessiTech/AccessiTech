@@ -6,9 +6,9 @@ import {
 } from '../../../settings/strings';
 
 export const metadata = {
-  title: `Courses & Content (CCCs) | ${ACCESSITECH} Mentorship`,
+  title: `Accessible Learning Content | ${ACCESSITECH}`,
   description:
-    'WCAG 2.2 compliance courses and accessible design tutorials — free and freemium content for individuals and teams building accessibility skills.',
+    "Discuss accessible curriculum and learning materials, or explore AccessiTech's WCAG learning resources.",
   canonical: `${HOME_URL}/services/mentorship/cccs`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

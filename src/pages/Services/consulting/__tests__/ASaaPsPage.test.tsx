@@ -48,33 +48,31 @@ describe('ASaaPsPage', () => {
 
   it('passes the correct title', () => {
     renderWithProviders(<ASaaPsPage />, { route: '/services/consulting/asaaps' });
-    expect(
-      screen.getByText('Accessible Software as a Product/Service (ASaaPs)')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Accessible design and development')).toBeInTheDocument();
   });
 
   it('passes Consulting as the parent breadcrumb', () => {
     renderWithProviders(<ASaaPsPage />, { route: '/services/consulting/asaaps' });
-    expect(screen.getByTestId('parent-crumb')).toHaveTextContent('Consulting');
+    expect(screen.getByTestId('parent-crumb')).toHaveTextContent(
+      'Accessibility consulting and development'
+    );
   });
 
   it('passes custom GetStartedSection left paragraph', () => {
     renderWithProviders(<ASaaPsPage />, { route: '/services/consulting/asaaps' });
-    expect(screen.getByTestId('left-paragraph')).toHaveTextContent(
-      /Ready to bring accessibility into your next build or retrofit/
-    );
+    expect(screen.getByTestId('left-paragraph')).toHaveTextContent(/A call is optional/);
   });
 
   it('passes custom GetStartedSection right paragraph', () => {
     renderWithProviders(<ASaaPsPage />, { route: '/services/consulting/asaaps' });
-    expect(screen.getByTestId('right-paragraph')).toHaveTextContent(
-      /Have questions about what's included/
-    );
+    expect(screen.getByTestId('right-paragraph')).toHaveTextContent(/Prefer to start in writing/);
   });
 
   it('passes custom button labels for GetStartedSection', () => {
     renderWithProviders(<ASaaPsPage />, { route: '/services/consulting/asaaps' });
-    expect(screen.getByTestId('left-button-label')).toHaveTextContent(/Schedule a Discovery Call/);
-    expect(screen.getByTestId('right-button-label')).toHaveTextContent(/Send us a message/);
+    expect(screen.getByTestId('left-button-label')).toHaveTextContent(
+      /Schedule a call \(optional\)/
+    );
+    expect(screen.getByTestId('right-button-label')).toHaveTextContent(/Discuss a project/);
   });
 });

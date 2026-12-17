@@ -6,9 +6,9 @@ import {
 } from '../../../settings/strings';
 
 export const metadata = {
-  title: `Agentic Intelligence Integration | ${ACCESSITECH}`,
+  title: `AI Governance & Accessibility | ${ACCESSITECH}`,
   description:
-    'AccessiTech deploys the EndogenAI governance methodology for accountable, auditable AI systems — open-source framework, paid implementation, no vendor lock-in.',
+    'Explore practical AI governance, accessibility considerations, and human oversight for AI-enabled workflows.',
   canonical: `${HOME_URL}/services/consulting/ai-integration`,
   siteName: ACCESSITECH,
   twitterCreator: '@accessiT3ch',

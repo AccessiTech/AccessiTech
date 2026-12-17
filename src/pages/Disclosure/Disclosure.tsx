@@ -9,8 +9,8 @@ import {
   DISCLOSURES_CANONICAL,
   DEFAULT_SHARE_IMAGE_ALT,
   DEFAULT_SHARE_IMAGE,
-  BLOG_DESCRIPTION,
 } from '../../settings/strings';
+import disclosureMetadata from '../Disclosures/meta';
 import Metadata from '../../components/Metadata/Metadata';
 import CustomMarkdownTable, { tableDirective } from '../../components/CustomTable/CustomTable';
 import remarkDirective from 'remark-directive';
@@ -107,8 +107,8 @@ export const Disclosure = () => {
   }, [entry?.loaded]);
 
   const metadata = {
-    title: `${ACCESSITECH} | ${entry?.title || 'Blog Entry'}`,
-    description: entry?.description || BLOG_DESCRIPTION,
+    title: `${ACCESSITECH} | ${entry?.title || 'Disclosure'}`,
+    description: entry?.description || disclosureMetadata.description,
     canonical: `${DISCLOSURES_CANONICAL}/${id}`,
     image: entry?.og_image || entry?.image || DEFAULT_SHARE_IMAGE,
     imageAlt: entry?.og_image_alt || entry?.image_alt || DEFAULT_SHARE_IMAGE_ALT,

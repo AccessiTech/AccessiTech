@@ -1,4 +1,5 @@
 import reactPlugin from '@vitejs/plugin-react-swc';
+import { portfolioMetadataPath, portfolioPaths } from './scripts/portfolio-paths.js';
 
 // Note: defineConfig is not imported from @accessitech/vite-ssg — that import
 // causes a runtime ESM error that prevents vite-ssg from loading this config,
@@ -23,7 +24,6 @@ export const config = {
     '/services/mentorship/cccs',
     '/services/mentorship/coaching',
     '/services/mentorship/openclassrooms',
-    '/services/mentorship/sotc',
     '/products',
     '/products/wcag-series',
     '/products/endogenai',
@@ -31,6 +31,8 @@ export const config = {
     '/products/cccs',
     '/about',
     '/contact',
+    '/sitemap',
+    ...portfolioPaths,
   ],
   // staticMetaData is 1:1 indexed with staticPaths — each file provides unique
   // page-level metadata for its route. The page's own <Metadata> component also
@@ -38,7 +40,7 @@ export const config = {
   staticMetaData: [
     'src/App/meta.ts', // 0:  /
     'src/pages/Blog/meta.ts', // 1:  /blog
-    'src/App/meta.ts', // 2:  /404
+    'src/pages/404/meta.ts', // 2:  /404
     'src/pages/Blog/wcag-meta.ts', // 3:  /wcag
     'src/pages/Disclosures/meta.ts', // 4:  /disclosures
     'src/pages/Services/meta.ts', // 5:  /services
@@ -50,14 +52,15 @@ export const config = {
     'src/pages/Services/mentorship/cccs-meta.ts', // 11: /services/mentorship/cccs
     'src/pages/Services/mentorship/coaching-meta.ts', // 12: /services/mentorship/coaching
     'src/pages/Services/mentorship/openclassrooms-meta.ts', // 13: /services/mentorship/openclassrooms
-    'src/pages/Services/mentorship/sotc-meta.ts', // 14: /services/mentorship/sotc
-    'src/pages/Products/meta.ts', // 15: /products
-    'src/pages/Products/wcag-series-meta.ts', // 16: /products/wcag-series
-    'src/pages/Products/endogenai-meta.ts', // 17: /products/endogenai
-    'src/pages/Products/oss-asaaps-meta.ts', // 18: /products/oss-asaaps
-    'src/pages/Products/cccs-meta.ts', // 19: /products/cccs
-    'src/App/meta.ts', // 20: /about  (use App meta as fallback; About page <Metadata> component provides the real SEO)
-    'src/App/meta.ts', // 21: /contact
+    'src/pages/Products/meta.ts', // /products
+    'src/pages/Products/wcag-series-meta.ts', // /products/wcag-series
+    'src/pages/Products/endogenai-meta.ts', // /products/endogenai
+    'src/pages/Products/oss-asaaps-meta.ts', // /products/oss-asaaps
+    'src/pages/Products/cccs-meta.ts', // /products/cccs
+    'src/pages/About/meta.ts', // /about
+    'src/pages/Contact/meta.ts', // /contact
+    'src/pages/Sitemap/meta.ts', // /sitemap
+    ...portfolioPaths.map(portfolioMetadataPath),
   ],
   productionUrlBase: 'https://www.accessi.tech',
   pathsBuilder: items =>

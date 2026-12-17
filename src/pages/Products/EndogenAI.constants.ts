@@ -1,6 +1,9 @@
 /**
  * EndogenAI Product Page — Markdown String Constants
  *
+ * Legacy research and page copy retained for fact-checking and attribution review. It is
+ * intentionally not imported by the public page until its claims and sources are verified.
+ *
  * This file contains all copy for the EndogenAI product page, formatted as
  * Markdown strings. Each constant maps to a section in the rendered page.
  *

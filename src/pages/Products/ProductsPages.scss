@@ -1,0 +1,25 @@
+.products-content-page {
+  width: 100%;
+}
+
+.products-content-page h1 {
+  margin-bottom: 1rem;
+}
+
+.products-content-page section {
+  margin-block: 2rem;
+}
+
+.products-content-page .products-hub-section {
+  padding-block: 1.5rem;
+  border-top: 1px solid currentColor;
+}
+
+.products-content-page .products-primary-cta {
+  margin-block: 1.5rem;
+}
+
+.products-content-page a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
