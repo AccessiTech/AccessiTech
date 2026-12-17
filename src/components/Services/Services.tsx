@@ -2,17 +2,18 @@ import { Breadcrumb, Col, Row } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 
 import './Services.scss';
+import { SectionHeader } from '../SectionHeader/SectionHeader';
 
 export const CONSULTING_HEADER = 'Accessibility consulting and development';
 export const CONSULTING_INTRO =
-  "Accessibility work is most useful when it connects people's experiences with decisions a team can act on. I bring accessibility testing, software engineering, and human-centered design together to help teams understand barriers and make practical progress.";
+  "Accessibility work is most useful when it connects people's experiences with decisions a team can act on. I bring accessibility testing, software engineering, quality assurance (QA), and human-centered design (HCD) together to help teams understand barriers and make practical progress.";
 export const ASAAPS_HEADER = 'Accessible design and development';
 export const ASAAPS_DESC =
   'Consider accessibility in design and implementation, whether you are building a new feature or improving an existing experience. Work can include interfaces, reusable patterns, and collaboration with your team.';
 export const AI_INTEGRATION_HEADER = 'AI governance and accessibility';
 export const AI_INTEGRATION_DESC =
   'Explore how people, accessibility, and accountability fit into the way your team uses AI tools and builds AI-enabled systems.';
-export const QA_HEADER = 'Accessibility testing and quality assurance';
+export const QA_HEADER = 'Accessibility testing and QA';
 export const QA_DESC =
   'Examine an agreed set of pages, features, or workflows against relevant accessibility requirements. Manual and automated methods can help identify barriers and give your team practical next steps.';
 
@@ -28,9 +29,11 @@ export const COACHING_DESC =
 export const OPENCLASSROOMS_HEADER = 'OpenClassrooms mentorship';
 export const OPENCLASSROOMS_DESC =
   'Read about past mentorship experience supporting people learning web development. This is a historical account, not a current OpenClassrooms offering.';
+
+// link should be text end aligned
 export const LearnMoreInlineLink = ({ href }: { href: string }) => (
-  <Link to={href} className="learn-more-inline-link">
-    Learn more
+  <Link to={href} className="learn-more-inline-link text-end d-block">
+    Learn more <span aria-hidden="true">→</span>
   </Link>
 );
 
@@ -73,33 +76,33 @@ const Services = ({ hub = false }: { hub?: boolean }) => {
             </header>
           )}
           <section className="service-section" aria-labelledby="consulting">
-            <h2 id="consulting">{CONSULTING_HEADER}</h2>
+            <SectionHeader id="consulting" title={CONSULTING_HEADER} use="h2" />
             <p>{CONSULTING_INTRO}</p>
             <Row className="service-area-cards">
-              <Col key="qa" xs={12} xl={4} className="service-area-card-col">
+              <Col key="qa" xs={12} xl={6} className="service-area-card-col">
                 <article className="service-area-card">
-                  <h3>{QA_HEADER}</h3>
+                  <SectionHeader id="qa" title={QA_HEADER} use="h3" />
                   <p>{QA_DESC}</p>
                   <LearnMoreInlineLink href="/services/consulting/qa" />
                 </article>
               </Col>
-              <Col key="asaaps" xs={12} xl={4} className="service-area-card-col">
+              <Col key="asaaps" xs={12} xl={6} className="service-area-card-col">
                 <article className="service-area-card">
-                  <h3>{ASAAPS_HEADER}</h3>
+                  <SectionHeader id="asaaps" title={ASAAPS_HEADER} use="h3" />
                   <p>{ASAAPS_DESC}</p>
                   <LearnMoreInlineLink href="/services/consulting/asaaps" />
                 </article>
               </Col>
-              <Col key="ai-integration" xs={12} xl={4} className="service-area-card-col">
+              <Col key="ai-integration" xs={12} xl={6} className="service-area-card-col">
                 <article className="service-area-card">
-                  <h3>{AI_INTEGRATION_HEADER}</h3>
+                  <SectionHeader id="ai-integration" title={AI_INTEGRATION_HEADER} use="h3" />
                   <p>{AI_INTEGRATION_DESC}</p>
                   <LearnMoreInlineLink href="/services/consulting/ai-integration" />
                 </article>
               </Col>
             </Row>
             <p className="services-actions">
-              <Link to="/services/consulting">
+              <Link className="btn btn-lg btn-outline-primary" to="/services/consulting">
                 Explore accessibility consulting and development
               </Link>
             </p>
@@ -109,35 +112,36 @@ const Services = ({ hub = false }: { hub?: boolean }) => {
       <Row className={`services-row mentorship ${hub ? 'hub-header-row' : ''}`}>
         <Col sm={12} md={{ span: 8, offset: 2 }}>
           <section className="service-section" aria-labelledby="mentorship">
-            <h2 id="mentorship">{MENTORSHIP_HEADER}</h2>
+            <SectionHeader id="mentorship" title={MENTORSHIP_HEADER} use="h2" />
             <p>{MENTORSHIP_INTRO}</p>
             <Row className="service-area-cards">
-              <Col key="coaching" xs={12} xl={4} className="service-area-card-col">
+              <Col key="coaching" xs={12} xl={6} className="service-area-card-col">
                 <article className="service-area-card">
-                  <h3>{COACHING_HEADER}</h3>
+                  <SectionHeader id="coaching" title={COACHING_HEADER} use="h3" />
                   <p>{COACHING_DESC}</p>
                   <LearnMoreInlineLink href="/services/mentorship/coaching" />
                 </article>
               </Col>
-              <Col key="cccs" xs={12} xl={4} className="service-area-card-col">
+              <Col key="cccs" xs={12} xl={6} className="service-area-card-col">
                 <article className="service-area-card">
-                  <h3>{CCCS_HEADER}</h3>
+                  <SectionHeader id="cccs" title={CCCS_HEADER} use="h3" />
                   <p>{CCCS_DESC}</p>
                   <LearnMoreInlineLink href="/services/mentorship/cccs" />
                 </article>
               </Col>
-              <Col key="openclassrooms" xs={12} xl={4} className="service-area-card-col">
+              {/* <Col key="openclassrooms" xs={12} xl={6} className="service-area-card-col">
                 <article className="service-area-card">
-                  <h3>{OPENCLASSROOMS_HEADER}</h3>
+                  <SectionHeader id="openclassrooms" title={OPENCLASSROOMS_HEADER} use="h3" />
                   <p>{OPENCLASSROOMS_DESC}</p>
                   <LearnMoreInlineLink href="/services/mentorship/openclassrooms" />
                 </article>
-              </Col>
+              </Col> */}
             </Row>
+            {/* should be a CTA button */}
             <p className="services-actions">
-              <Link to="/services/mentorship">Explore mentorship and training</Link>
-              {' · '}
-              <Link to="/wcag">Browse accessibility resources</Link>
+              <Link className="btn btn-lg btn-outline-primary" to="/services/mentorship">
+                Explore mentorship and training
+              </Link>
             </p>
           </section>
         </Col>

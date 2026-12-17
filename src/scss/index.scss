@@ -269,6 +269,27 @@ code {
   }
 }
 
+.about-page,
+.contact-page,
+.sitemap-page,
+.products-content-page,
+.getStartedRow {
+  a:not(.btn) {
+    &,
+    &:visited,
+    &:hover,
+    &:focus-visible {
+      color: $darkBlue;
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+  }
+}
+
 main#main {
   text-align: left;
 }

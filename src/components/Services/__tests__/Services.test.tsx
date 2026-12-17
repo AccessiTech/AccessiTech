@@ -40,9 +40,7 @@ describe('Services', () => {
     expect(screen.getByRole('heading', { name: MENTORSHIP_HEADER, level: 2 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: COACHING_HEADER, level: 3 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: CCCS_HEADER, level: 3 })).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: OPENCLASSROOMS_HEADER, level: 3 })
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: OPENCLASSROOMS_HEADER })).not.toBeInTheDocument();
     expect(screen.queryByText(/State of the Code/i)).not.toBeInTheDocument();
   });
 

@@ -141,11 +141,7 @@ describe('portfolio building blocks', () => {
     const links = within(navigation).getAllByRole('link');
     expect(links.map(link => link.getAttribute('href'))).toEqual([
       '/portfolio',
-      '/portfolio/accessibility',
-      '/portfolio/engineering',
-      '/portfolio/design',
-      '/portfolio/leadership',
-      '/portfolio/nonprofit-social-justice',
+      ...Object.keys(focuses).map(focus => `/portfolio/${focus}`),
       '/portfolio/projects',
     ]);
     expect(within(navigation).getByRole('link', { name: 'Human-centered design' })).toHaveAttribute(
@@ -182,14 +178,37 @@ describe('portfolio building blocks', () => {
     expect(cards).toHaveLength(2);
     expect(within(cards[0]).getByRole('link', { name: 'Gisida' })).toHaveAttribute(
       'href',
-      '/portfolio/projects/gisida'
+      '#project-gisida'
     );
+    const gisidaLinks = within(cards[0]).getAllByRole('link', { name: 'View Gisida project' });
+    expect(gisidaLinks).toHaveLength(2);
+    expect(gisidaLinks[0]).toHaveAttribute('href', '/portfolio/projects/gisida');
+    expect(gisidaLinks[0]).toHaveClass('btn');
+    expect(gisidaLinks[1]).toHaveAttribute('href', '/portfolio/projects/gisida');
+    const thumbnail = within(cards[0]).getByRole('img');
+    expect(gisidaLinks[1]).toContainElement(thumbnail);
+    const row = gisidaLinks[0].closest('.row');
+    expect(row).toHaveClass('project-row');
+    expect(row?.children).toHaveLength(2);
+    expect(row?.children[0]).toHaveClass('col-12', 'col-md-8');
+    expect(row?.children[0]).toContainElement(gisidaLinks[0]);
+    expect(row?.children[0]).toContainElement(
+      within(cards[0]).getByText(getProjects(['gisida'])[0].description)
+    );
+    expect(row?.children[1]).toHaveClass('col-12', 'col-md-4');
+    expect(row?.children[1]).toContainElement(thumbnail);
+    expect(
+      within(cards[0]).getByRole('heading', { name: 'Gisida' }).closest('.section-anchor')
+    ).toHaveProperty('nextElementSibling', row);
     expect(within(cards[0]).getByText(getProjects(['gisida'])[0].description)).toBeInTheDocument();
     expect(within(cards[0]).queryByText(/Created in collaboration/)).not.toBeInTheDocument();
     expect(within(cards[1]).getByRole('link', { name: 'Qübe' })).toHaveAttribute(
       'href',
-      '/portfolio/projects/qube'
+      '#project-qube'
     );
+    for (const link of within(cards[1]).getAllByRole('link', { name: 'View Qübe project' })) {
+      expect(link).toHaveAttribute('href', '/portfolio/projects/qube');
+    }
     expect(
       within(cards[1]).getByText('Created in collaboration with Erica Queen and Olivia Thom.')
     ).toBeInTheDocument();
@@ -256,16 +275,42 @@ describe('Portfolio', () => {
     '/portfolio/nonprofit-social-justice',
   ])('marks the selected work list for marker-free presentation on %s', path => {
     renderPage(path);
-    const selectedList = screen.getByRole('heading', { name: 'Selected work' }).nextElementSibling;
+    const selectedList = screen
+      .getByRole('heading', { name: 'Selected work' })
+      .closest('.section-anchor')?.nextElementSibling;
     expect(selectedList).toHaveClass('selected-work-list');
     expect(selectedList?.tagName).toBe('UL');
   });
 
   it('keeps the complete collection as a regular list', () => {
     renderPage('/portfolio/projects');
-    const list = screen.getByRole('heading', { name: 'Project collection' }).nextElementSibling;
+    const list = screen
+      .getByRole('heading', { name: 'Project collection' })
+      .closest('.section-anchor')?.nextElementSibling;
     expect(list?.tagName).toBe('UL');
     expect(list).not.toHaveClass('selected-work-list');
+  });
+
+  it.each([
+    '/portfolio',
+    '/portfolio/accessibility',
+    '/portfolio/engineering',
+    '/portfolio/design',
+    '/portfolio/leadership',
+    '/portfolio/nonprofit-social-justice',
+    '/portfolio/projects',
+    '/portfolio/projects/qube',
+    '/portfolio/projects/missing',
+  ])('gives every heading on %s a unique shareable fragment', path => {
+    const { container } = renderPage(path);
+    const headings = within(screen.getByRole('main')).getAllByRole('heading');
+    const ids = headings.map(heading => heading.id);
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const heading of headings) {
+      expect(heading.closest('a')).toHaveAttribute('href', `#${heading.id}`);
+      expect(container.querySelectorAll(`[id="${heading.id}"]`)).toHaveLength(1);
+    }
   });
 
   it.each([
@@ -351,10 +396,10 @@ describe('Portfolio', () => {
 
   it('renders the nonprofit focus with matching metadata and no automated accessibility violations', async () => {
     const { container } = renderPage('/portfolio/nonprofit-social-justice');
-    expect(screen.getByRole('link', { name: 'Nonprofit and social justice' })).toHaveAttribute(
-      'aria-current',
-      'page'
-    );
+    const navigation = screen.getByRole('navigation', { name: 'Portfolio navigation' });
+    expect(
+      within(navigation).getByRole('link', { name: 'Nonprofit and social justice' })
+    ).toHaveAttribute('aria-current', 'page');
     await waitFor(() => {
       expect(document.title).toBe('Nonprofit and social justice | conor kelly');
       expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
@@ -375,9 +420,13 @@ describe('Portfolio', () => {
     const headings = within(main).getAllByRole('heading', { level: 4 });
     expect(headings).toHaveLength(28);
     expect(
-      within(main).getByRole('link', { name: 'Kenya Community Childcare Initiative' })
+      within(main).getAllByRole('link', {
+        name: 'View Kenya Community Childcare Initiative project',
+      })[0]
     ).toBeInTheDocument();
-    expect(within(main).getByRole('link', { name: 'Kidogo Branding' })).toBeInTheDocument();
+    expect(
+      within(main).getAllByRole('link', { name: 'View Kidogo Branding project' })[0]
+    ).toBeInTheDocument();
     expect(within(main).queryByText(/Tutu Couture/i)).not.toBeInTheDocument();
     expect(new Set(projects.map(project => project.slug)).size).toBe(28);
     for (const item of media) {
@@ -426,7 +475,11 @@ describe('Portfolio', () => {
     renderPage(`/portfolio/${path}`);
     expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 4 })[0]).toHaveTextContent(first);
-    expect(screen.getByRole('link', { name: title })).toHaveAttribute('aria-current', 'page');
+    const navigation = screen.getByRole('navigation', { name: 'Portfolio navigation' });
+    expect(within(navigation).getByRole('link', { name: title })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
   });
 
   it.each(Object.entries(focuses))('renders all curated %s projects in order', (path, focus) => {
@@ -442,16 +495,10 @@ describe('Portfolio', () => {
     );
   });
 
-  it.each(projects.map(project => [project.slug, project.title]))(
+  it.each(portfolioProjects.map(project => [project.slug, project.title]))(
     'renders the project route for %s',
-    (slug, title) => {
+    (slug, expectedTitle) => {
       renderPage(`/portfolio/projects/${slug}`);
-      const expectedTitle =
-        slug === 'accessitech'
-          ? 'AccessiTech'
-          : slug === 'openclassrooms'
-            ? 'OpenClassrooms'
-            : title;
       expect(screen.getByRole('heading', { level: 2, name: expectedTitle })).toBeInTheDocument();
     }
   );
@@ -474,6 +521,15 @@ describe('Portfolio', () => {
       'href',
       '/portfolio/projects'
     );
+  });
+
+  it.each([
+    ['Water1stOrg', /custom WordPress theme/, /Carry 5 campaign/],
+    ['Water1stCampaign', /Carry 5 campaign/, /custom WordPress theme/],
+  ])('shows the correct highlights for %s', (slug, expected, unrelated) => {
+    renderPage(`/portfolio/projects/${slug}`);
+    expect(screen.getByText(expected)).toBeInTheDocument();
+    expect(screen.queryByText(unrelated)).not.toBeInTheDocument();
   });
 
   it.each(['KCCI', 'openclassrooms'])(

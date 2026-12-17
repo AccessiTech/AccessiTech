@@ -1,5 +1,6 @@
-import { render, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, render, fireEvent, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
+import { axe } from 'jest-axe';
 import SectionHeader from '../SectionHeader';
 
 // Mock FaLink to avoid SVG noise
@@ -139,7 +140,65 @@ describe('SectionHeader', () => {
     expect(anchor).toHaveAttribute('href', '#test-id');
     const button = screen.getByRole('button', { name: /copy link/i });
     expect(button).toBeInTheDocument();
+    expect(anchor).not.toContainElement(button);
     expect(screen.getByTestId('fa-link')).toBeInTheDocument();
+  });
+
+  it.each(['/portfolio', '/portfolio?view=all#old-fragment'])(
+    'copies the full current URL with the new fragment from %s',
+    async path => {
+      const originalUrl = window.location.href;
+      window.history.replaceState({}, '', path);
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.assign(navigator, { clipboard: { writeText } });
+      render(<SectionHeader title="Copy URL" id="section-id" />);
+
+      fireEvent.click(screen.getByRole('button'));
+      await waitFor(() => expect(screen.getByText('Copied!')).toBeInTheDocument());
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}${path.split('#')[0]}#section-id`
+      );
+      window.history.replaceState({}, '', originalUrl);
+    }
+  );
+
+  it('reports a rejected clipboard write instead of claiming success', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
+    });
+    render(<SectionHeader title="Copy failure" id="copy-failure" />);
+    fireEvent.click(screen.getByRole('button'));
+    await waitFor(() =>
+      expect(screen.getByText('Unable to copy to clipboard')).toBeInTheDocument()
+    );
+    expect(screen.queryByText('Copied!')).not.toBeInTheDocument();
+    error.mockRestore();
+  });
+
+  it('has no automated accessibility violations', async () => {
+    const { container } = render(<SectionHeader title="Shareable heading" id="shareable" />);
+    expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it.each([
+    [true, 'Copied!'],
+    [false, 'Unable to copy to clipboard'],
+  ])('clears fallback feedback after 2.5 seconds when copy returns %s', (result, message) => {
+    vi.useFakeTimers();
+    try {
+      Object.assign(navigator, { clipboard: undefined });
+      document.execCommand = vi.fn(() => result);
+      render(<SectionHeader title="Temporary feedback" id="temporary-feedback" />);
+      fireEvent.click(screen.getByRole('button'));
+      expect(screen.getByText(message)).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(2499));
+      expect(screen.getByText(message)).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(1));
+      expect(screen.queryByText(message)).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows success message when copy succeeds (modern clipboard)', async () => {

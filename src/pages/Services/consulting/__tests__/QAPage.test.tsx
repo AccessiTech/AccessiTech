@@ -38,6 +38,7 @@ vi.mock('../../../../components/ProductPage/ProductPage', () => ({
 import { screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { renderWithProviders } from '../../../../utils/__tests__/renderWithProviders';
+import { QA_HEADER } from '../../../../components/Services/Services';
 import QAPage from '../QAPage';
 
 describe('QAPage', () => {
@@ -48,7 +49,7 @@ describe('QAPage', () => {
 
   it('passes the correct title', () => {
     renderWithProviders(<QAPage />, { route: '/services/consulting/qa' });
-    expect(screen.getByText('Accessibility testing and quality assurance')).toBeInTheDocument();
+    expect(screen.getByText(QA_HEADER)).toBeInTheDocument();
   });
 
   it('passes Consulting as the parent breadcrumb', () => {

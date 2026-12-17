@@ -1,27 +1,42 @@
 import { Breadcrumb, Col, Row } from 'react-bootstrap';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import Metadata from '../../components/Metadata/Metadata';
+import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import { HOME_URL } from '../../settings/strings';
 import sourceProjects from './data/projects.json';
 import media from './data/media.json';
 import './Portfolio.scss';
 
+type Project = (typeof sourceProjects)[number];
+type ProjectCopy = Pick<Project, 'title' | 'description'>;
+
+const PROJECT_COPY: Partial<Record<Project['slug'], Partial<ProjectCopy>>> = {
+  accessitech: {
+    title: 'AccessiTech',
+    description:
+      'I started AccessiTech to help organizations build more accessible digital products. My work includes accessibility consulting and remediation, and developing resources for designers and developers.',
+  },
+  openclassrooms: {
+    title: 'OpenClassrooms',
+    description:
+      'As a web development mentor, I worked one-to-one with people learning HTML, CSS, and JavaScript. I reviewed projects and helped learners navigate development tools, resources, and portfolio work.',
+  },
+  qube: {
+    description:
+      'For my University of Washington human-computer interaction and design capstone, I collaborated on Qübe: a physical prototype and companion app exploring how college students engage critically with news.',
+  },
+};
+
+const PROJECT_PRESENTATION: Partial<
+  Record<Project['slug'], { credit?: string; showHighlights?: boolean }>
+> = {
+  qube: { credit: 'Created in collaboration with Erica Queen and Olivia Thom.' },
+  openclassrooms: { showHighlights: false },
+};
+
 export const projects = sourceProjects.map(project => ({
   ...project,
-  title:
-    project.slug === 'accessitech'
-      ? 'AccessiTech'
-      : project.slug === 'openclassrooms'
-        ? 'OpenClassrooms'
-        : project.title,
-  description:
-    project.slug === 'accessitech'
-      ? 'I started AccessiTech to help organizations build more accessible digital products. My work includes accessibility consulting and remediation, and developing resources for designers and developers.'
-      : project.slug === 'openclassrooms'
-        ? 'As a web development mentor, I worked one-to-one with people learning HTML, CSS, and JavaScript. I reviewed projects and helped learners navigate development tools, resources, and portfolio work.'
-        : project.slug === 'qube'
-          ? 'For my University of Washington human-computer interaction and design capstone, I collaborated on Qübe: a physical prototype and companion app exploring how college students engage critically with news.'
-          : project.description,
+  ...PROJECT_COPY[project.slug],
 }));
 
 export const focuses = {
@@ -75,6 +90,21 @@ export const focuses = {
 export const featured = ['accessitech', 'NBCVid', 'gisida', 'qube', 'openBooks', 'openclassrooms'];
 export const availability = "I'm open to full-time opportunities and contract work.";
 
+const PORTFOLIO_NAVIGATION_ITEMS = [
+  { label: 'Portfolio overview', to: '/portfolio', end: true },
+  ...Object.entries(focuses).map(([focus, item]) => ({
+    label: item.title,
+    to: `/portfolio/${focus}`,
+    end: false,
+  })),
+  { label: 'All projects', to: '/portfolio/projects', end: true },
+];
+
+const INQUIRY_ACTIONS = [
+  { label: 'Discuss a role', to: '/contact?inquiry=employment', className: 'me-3 mb-2' },
+  { label: 'Discuss a project', to: '/contact?inquiry=consulting', className: 'mb-2' },
+];
+
 function getProjectMedia(slug: string) {
   const projectMedia = media.find(item => item.slug === slug);
   if (!projectMedia) throw new Error(`Missing portfolio media: ${slug}`);
@@ -93,42 +123,39 @@ export function PortfolioLinks() {
   return (
     <nav aria-label="Portfolio navigation">
       <ul>
-        <li>
-          <NavLink to="/portfolio" end>
-            Portfolio overview
-          </NavLink>
-        </li>
-        {Object.entries(focuses).map(([key, focus]) => (
-          <li key={key}>
-            <NavLink to={`/portfolio/${key}`}>{focus.title}</NavLink>
+        {PORTFOLIO_NAVIGATION_ITEMS.map(item => (
+          <li key={item.to}>
+            <NavLink to={item.to} end={item.end}>
+              {item.label}
+            </NavLink>
           </li>
         ))}
-        <li>
-          <NavLink to="/portfolio/projects" end>
-            All projects
-          </NavLink>
-        </li>
       </ul>
     </nav>
+  );
+}
+
+function InquiryActions() {
+  return (
+    <p>
+      {INQUIRY_ACTIONS.map(action => (
+        <Link key={action.to} className={`btn btn-primary ${action.className}`} to={action.to}>
+          {action.label}
+        </Link>
+      ))}
+    </p>
   );
 }
 
 export function ContactActions() {
   return (
     <section>
-      <h3>Let's work together</h3>
+      <SectionHeader id="lets-work-together" title="Let's work together" use="h3" />
       <p>
         Whether you're hiring for a role or looking for help with a project, I'd love to hear what
         you need.
       </p>
-      <p>
-        <Link className="btn btn-primary me-3 mb-2" to="/contact?inquiry=employment">
-          Discuss a role
-        </Link>
-        <Link className="btn btn-primary mb-2" to="/contact?inquiry=consulting">
-          Discuss a project
-        </Link>
-      </p>
+      <InquiryActions />
     </section>
   );
 }
@@ -142,25 +169,41 @@ export function ProjectList({
 }) {
   return (
     <ul className={selected ? 'selected-work-list' : undefined}>
-      {items.map(project => (
-        <li key={project.slug}>
-          <h4>
-            <Link to={`/portfolio/projects/${project.slug}`}>{project.title}</Link>
-          </h4>
-          <img
-            className="project-thumbnail"
-            src={getProjectMedia(project.slug).thumbnail.src}
-            alt={getProjectMedia(project.slug).thumbnail.alt}
-            loading="lazy"
-          />
-          <p>{project.description}</p>
-          {project.slug === 'qube' && (
-            <p>Created in collaboration with Erica Queen and Olivia Thom.</p>
-          )}
-        </li>
-      ))}
+      {items.map(project => {
+        const thumbnail = getProjectMedia(project.slug).thumbnail;
+        const projectPath = `/portfolio/projects/${project.slug}`;
+        return (
+          <li key={project.slug}>
+            <SectionHeader id={`project-${project.slug}`} title={project.title} use="h4" />
+            <Row className="project-row">
+              <Col xs={12} md={8}>
+                <p>{project.description}</p>
+                <ProjectCredit slug={project.slug} />
+                <Link className="btn btn-primary mb-2" to={projectPath}>
+                  View {project.title} project
+                </Link>
+              </Col>
+              <Col xs={12} md={4}>
+                <Link to={projectPath} aria-label={`View ${project.title} project`}>
+                  <img
+                    className="project-thumbnail"
+                    src={thumbnail.src}
+                    alt={thumbnail.alt}
+                    loading="lazy"
+                  />
+                </Link>
+              </Col>
+            </Row>
+          </li>
+        );
+      })}
     </ul>
   );
+}
+
+function ProjectCredit({ slug }: { slug: Project['slug'] }) {
+  const credit = PROJECT_PRESENTATION[slug]?.credit;
+  return credit ? <p>{credit}</p> : null;
 }
 
 export function Layout({
@@ -203,7 +246,7 @@ export function Layout({
             )}
             <Breadcrumb.Item active>{parent ? title : 'Portfolio'}</Breadcrumb.Item>
           </Breadcrumb>
-          <h2>{title}</h2>
+          <SectionHeader id="portfolio-page-title" title={title} use="h2" />
           {children}
         </main>
       </Col>
@@ -225,22 +268,15 @@ export function PortfolioOverview() {
         make technology work better for the people who use it.
       </p>
       <p>{availability}</p>
-      <p>
-        <Link className="btn btn-primary me-3 mb-2" to="/contact?inquiry=employment">
-          Discuss a role
-        </Link>
-        <Link className="btn btn-primary mb-2" to="/contact?inquiry=consulting">
-          Discuss a project
-        </Link>
-      </p>
-      <h3>Explore my work</h3>
+      <InquiryActions />
+      <SectionHeader id="explore-my-work" title="Explore my work" use="h3" />
       <PortfolioLinks />
-      <h3>Selected work</h3>
+      <SectionHeader id="selected-work" title="Selected work" use="h3" />
       <ProjectList items={getProjects(featured)} selected />
       <p>
         <Link to="/portfolio/projects">Browse all projects</Link>
       </p>
-      <h3>A little more about me</h3>
+      <SectionHeader id="about-me" title="A little more about me" use="h3" />
       <p>
         My background brings together accessibility, engineering, and design. AccessiTech is my
         business and a home for the resources and projects I share with the accessibility and
@@ -270,7 +306,7 @@ export function PortfolioFocus() {
       <p>{item.description}</p>
       <p>{availability}</p>
       <PortfolioLinks />
-      <h3>Selected work</h3>
+      <SectionHeader id="selected-work" title="Selected work" use="h3" />
       <ProjectList items={getProjects(item.projects)} selected />
       <ContactActions />
     </Layout>
@@ -286,7 +322,7 @@ export function PortfolioCollection() {
       parent="portfolio"
     >
       <PortfolioLinks />
-      <h3>Project collection</h3>
+      <SectionHeader id="project-collection" title="Project collection" use="h3" />
       <ProjectList items={projects} />
       <ContactActions />
     </Layout>
@@ -305,26 +341,27 @@ export function PortfolioProject() {
       parent="projects"
     >
       <p>{project.description}</p>
-      {project.slug === 'qube' && <p>Created in collaboration with Erica Queen and Olivia Thom.</p>}
-      {project.bullets.length > 0 && project.slug !== 'openclassrooms' && (
-        <>
-          <h3>Project highlights</h3>
-          <ul>
-            {project.bullets.map(bullet => (
-              <li key={bullet}>{bullet}</li>
-            ))}
-          </ul>
-        </>
-      )}
+      <ProjectCredit slug={project.slug} />
+      {project.bullets.length > 0 &&
+        PROJECT_PRESENTATION[project.slug]?.showHighlights !== false && (
+          <>
+            <SectionHeader id="project-highlights" title="Project highlights" use="h3" />
+            <ul>
+              {project.bullets.map(bullet => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </>
+        )}
       {project.tags.length > 0 && (
         <>
-          <h3>Areas of work</h3>
+          <SectionHeader id="areas-of-work" title="Areas of work" use="h3" />
           <p>{project.tags.join(', ')}</p>
         </>
       )}
       {import.meta.env.DEV && !import.meta.env.SSR && (
         <section aria-labelledby="gallery-preview-heading">
-          <h3 id="gallery-preview-heading">Gallery preview</h3>
+          <SectionHeader id="gallery-preview-heading" title="Gallery preview" use="h3" />
           <p>
             Local preview only: image descriptions, permissions, and links still need review before
             publication.

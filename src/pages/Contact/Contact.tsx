@@ -17,7 +17,7 @@ export const Contact = () => {
       <Row className="content-row">
         <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
           <Metadata {...metadata} />
-          <main id="main" aria-label="Contact AccessiTech">
+          <main id="main" className="contact-page" aria-label="Contact AccessiTech">
             <Breadcrumb className="breadcrumb-container">
               <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
               <Breadcrumb.Item active>Contact</Breadcrumb.Item>

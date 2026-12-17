@@ -15,7 +15,7 @@
   h2 {
     // margin-top: calc(16vh + 1rem + 4rem);
     position: relative;
-    margin-top: 8rem;
+    margin-top: 4rem;
     margin-bottom: 2rem;
     color: $white;
     font-style: italic;
@@ -25,6 +25,13 @@
     .simplified-view & {
       margin-top: 2rem;
     }
+  }
+
+  span {
+    display: block;
+    color: $white;
+    font-size: calc(1.25rem * var(--font-size-multiplier));
+    margin-bottom: 4rem;
   }
 
   .simplified-view & {
@@ -97,6 +104,14 @@ a.skip-link {
         aspect-ratio: 1 / 1;
       }
 
+      .btn-group {
+        gap: 2rem;
+      }
+
+      .cta-link {
+        padding-left: 4rem;
+      }
+
       .simplified-view & {
         padding-bottom: 0;
         .purpose-image {
@@ -111,40 +126,50 @@ a.skip-link {
 .who-row {
   @include padding($main-section-padding 0);
   text-align: left;
+  gap: 2rem;
 
-  h2 {
+  .section-anchor {
+    a {
+      padding-bottom: 0.5rem;
+    }
+
+    &:hover h2,
+    &:focus h2,
+    &:hover h3,
+    &:focus h3 {
+      border-bottom: 2px solid black;
+      padding-bottom: calc(0.5rem - 2px);
+    }
+  }
+  h2,
+  h3 {
     color: black;
   }
-  p {
-    font-size: calc(1.25rem * var(--font-size-multiplier));
+  h3 {
+    margin-top: 2rem;
+  }
+  .purpose-picture {
+    max-width: 100%;
+    border-radius: 100%;
+    aspect-ratio: 1 / 1;
   }
 }
 
 .products-overview-row {
   @include padding($main-section-padding 0 0);
-  background-color: $yellow;
   text-align: left;
 
   h2 {
     color: $darkBlue;
   }
-
-  p {
-    font-size: calc(1.25rem * var(--font-size-multiplier));
-  }
 }
 
 .products-row {
   @include padding(1rem 0 $main-section-padding 0);
-  background-color: $yellow;
   text-align: left;
 
   .product-card {
     h4 {
-      font-size: calc(1.25rem * var(--font-size-multiplier));
-    }
-
-    p {
       font-size: calc(1.25rem * var(--font-size-multiplier));
     }
 
@@ -161,9 +186,6 @@ a.skip-link {
   h2 {
     color: $darkBlue;
   }
-  p {
-    font-size: calc(1.25rem * var(--font-size-multiplier));
-  }
 }
 .simplified-view {
   .wcag-cta {
@@ -176,12 +198,6 @@ a.skip-link {
 
   .purpose-text {
     text-align: left;
-  }
-
-  .purpose-picture {
-    max-width: 100%;
-    border-radius: 100%;
-    aspect-ratio: 1 / 1;
   }
 }
 

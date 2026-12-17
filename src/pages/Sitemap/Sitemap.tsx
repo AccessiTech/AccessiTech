@@ -34,7 +34,7 @@ export const sections = Object.entries(
 export default function Sitemap() {
   return (
     <Row className="content-row">
-      <main id="main" aria-label="Sitemap">
+      <main id="main" className="sitemap-page" aria-label="Sitemap">
         <Col xs={12} sm={{ span: 10, offset: 1 }} lg={{ span: 8, offset: 2 }}>
           <Metadata {...metadata} />
           <h1>Sitemap</h1>

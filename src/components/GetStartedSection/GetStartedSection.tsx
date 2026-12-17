@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import CalendlyButton from '../CalendlyButton/CalendlyButton';
 import { Button, Col, Row } from 'react-bootstrap';
 import './getStartedSection.scss';
@@ -49,9 +49,6 @@ const GetStartedSection: React.FC<GetStartedSectionProps> = ({
           <CalendlyButton label={leftButtonLabel} className="mb-4 w-100" />
         </Col>
       </Row>
-      <p>
-        <Link to="/portfolio">Explore my work</Link>
-      </p>
     </section>
   );
 };

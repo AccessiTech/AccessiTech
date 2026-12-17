@@ -4,7 +4,7 @@ import Col from 'react-bootstrap/Col';
 // import { SPLASH_BG } from '../../settings/strings';
 import Services from '../../components/Services/Services';
 import './Home.scss';
-import { Button } from 'react-bootstrap';
+import { Button, ButtonGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import Metadata from '../../components/Metadata/Metadata';
 import metadata from '../../App/meta';
@@ -27,14 +27,16 @@ export const SKIP_TO_MAIN_CONTENT = 'Skip to main content';
 export const ABOUT_ACCESSITECH = 'About AccessiTech';
 export const COPY_SUCCESS_MESSAGE = 'Copied!';
 export const COPY_FAIL_MESSAGE = 'Unable to copy to clipboard';
-export const PURPOSE_PIC_ALT = 'Image Credit: Urupong from Ghetty Images';
+export const PURPOSE_PIC_ALT = 'Conor looking into the camera and smiling';
 
 // Tagline
-export const TAGLINE = 'conor kelly | Digital Accessibility & Software Engineering';
+export const PRETAGLINE = 'conor kelly | Digital Accessibility & Software Engineering';
+export const TAGLINE =
+  'Built disabled, not despite it — accessible consulting and development, from websites to AI systems';
 
 // WHY
 export const WHY_HEADER = 'Accessibility in practice';
-export const WHY_P1 = `I'm conor kelly, a digital accessibility specialist with a background in software engineering and human-centered design. I help teams identify barriers, build accessible digital experiences, and make technology work better for the people who use it.`;
+export const WHY_P1 = `I'm conor, a digital accessibility specialist with a background in software engineering and human-centered design. I help teams identify barriers, build accessible digital experiences, and make technology work better for the people who use it.`;
 export const WHY_P2 = ``;
 export const WHY_P3 = ``;
 
@@ -83,7 +85,8 @@ export const Home = () => {
       <Row className="splash-row" style={splashRowStyle}>
         <Col xs={12} md={{ span: 8, offset: 2 }}>
           <Metadata {...metadata} />
-          <h2>{TAGLINE}</h2>
+          <h2>{PRETAGLINE}</h2>
+          <span>{TAGLINE}</span>
           {/* <SplashSocials /> */}
         </Col>
       </Row>
@@ -91,7 +94,7 @@ export const Home = () => {
       <main id="main" aria-label={ABOUT_ACCESSITECH}>
         {/* WHY */}
         <Row className="why-row">
-          <Col xs={12} md={{ span: 8, offset: 2 }}>
+          <Col xs={12} md={{ span: 5, offset: 2 }}>
             <SectionHeader
               title={WHY_HEADER}
               id="why"
@@ -101,65 +104,33 @@ export const Home = () => {
               failText={COPY_FAIL_MESSAGE}
             />
             <p>{WHY_P1}</p>
-          </Col>
-        </Row>
-
-        {/* CTA */}
-        <section id="cta-section">
-          <Row className="cta-header-row">
-            <Col xs={12} md={{ span: 4, offset: 2 }} className="text-center text-md-start">
-              <SectionHeader
-                title={CTA_HEADER}
-                id="cta"
-                use="h2"
-                linkTitle={CLICK_TO_COPY}
-                successText={COPY_SUCCESS_MESSAGE}
-                failText={COPY_FAIL_MESSAGE}
-              />
-              <p>{CTA_P1}</p>
-              <Button className="btn btn-primary btn-lg" onClick={() => navigate('/contact')}>
-                Get in touch
-              </Button>{' '}
-              <Button variant="outline-primary" size="lg" onClick={() => navigate('/portfolio')}>
-                Explore my work
-              </Button>
-            </Col>
-            <Col
-              className="purpose-image"
-              xs={{ span: 6, offset: 3 }}
-              md={{ span: 3, offset: 1 }}
-              aria-label="image"
-            >
-              <img
-                srcSet={PURPOSE_PIC_SRCSET}
-                sizes={PURPOSE_PIC_SIZES}
-                src={PURPOSE_PIC_URL_1024}
-                // width="1024" // this fixes the lighthouse score but,
-                // height="1024" // this breaks the square aspect ratio
-                className="purpose-picture"
-                alt={PURPOSE_PIC_ALT}
-                title={PURPOSE_PIC_ALT}
-              />
-            </Col>
-          </Row>
-        </section>
-
-        {/* SERVICES */}
-        <Services />
-
-        {/* WHO */}
-        <Row className="who-row">
-          <Col xs={12} md={{ span: 8, offset: 2 }}>
             <SectionHeader
               title={WHO_HEADER}
               id="who"
-              use="h2"
+              use="h3"
               linkTitle={CLICK_TO_COPY}
               successText={COPY_SUCCESS_MESSAGE}
               failText={COPY_FAIL_MESSAGE}
             />
             <p>{WHO_P1}</p>
-            {/* <div className="who-ctas">
+          </Col>
+          <Col
+            className="purpose-image"
+            xs={{ span: 8, offset: 2 }}
+            md={{ span: 3, offset: 0 }}
+            aria-label="image"
+          >
+            <img
+              srcSet={PURPOSE_PIC_SRCSET}
+              sizes={PURPOSE_PIC_SIZES}
+              src={PURPOSE_PIC_URL_1024}
+              // width="1024" // this fixes the lighthouse score but,
+              className="purpose-picture"
+              alt={PURPOSE_PIC_ALT}
+              title={PURPOSE_PIC_ALT}
+            />
+          </Col>
+          {/* <div className="who-ctas">
               <Button
                 data-testid="who-about-btn"
                 variant="outline-primary"
@@ -175,25 +146,69 @@ export const Home = () => {
                 Schedule a consultation
               </Button>
             </div> */}
-          </Col>
         </Row>
+        {/* WHO
+        <Row className="who-row">
+        </Row> */}
+
+        {/* CTA */}
+        <section id="cta-section">
+          <Row className="cta-header-row">
+            <Col
+              xs={12}
+              md={{ span: 8, offset: 2 }}
+              lg={{ span: 6, offset: 3 }}
+              xl={{ span: 4, offset: 4 }}
+              className="text-center"
+            >
+              <SectionHeader
+                title={CTA_HEADER}
+                id="cta"
+                use="h2"
+                linkTitle={CLICK_TO_COPY}
+                successText={COPY_SUCCESS_MESSAGE}
+                failText={COPY_FAIL_MESSAGE}
+              />
+              <p>{CTA_P1}</p>
+              <ButtonGroup className="w-100">
+                <Button
+                  className="btn btn-primary btn-lg w-100"
+                  onClick={() => navigate('/contact')}
+                >
+                  Get in touch
+                </Button>
+                <Button
+                  className="btn btn-primary btn-lg w-100"
+                  onClick={() => navigate('/portfolio')}
+                >
+                  Explore my work
+                </Button>
+              </ButtonGroup>
+            </Col>
+          </Row>
+        </section>
+
+        {/* SERVICES */}
+        <Services />
 
         {/* PRODUCTS OVERVIEW */}
-        <Row className="products-overview-row">
-          <Col xs={12} md={{ span: 8, offset: 2 }}>
-            <SectionHeader
-              title={PRODUCTS_HEADER}
-              id="products"
-              use="h2"
-              linkTitle={CLICK_TO_COPY}
-              successText={COPY_SUCCESS_MESSAGE}
-              failText={COPY_FAIL_MESSAGE}
-            />
-            <p>{PRODUCTS_OVERVIEW_P1}</p>
-            {/* <p>{PRODUCTS_OVERVIEW_P2}</p>
+        <section id="products-section">
+          <Row className="products-overview-row">
+            <Col xs={12} md={{ span: 8, offset: 2 }}>
+              <SectionHeader
+                title={PRODUCTS_HEADER}
+                id="products"
+                use="h2"
+                linkTitle={CLICK_TO_COPY}
+                successText={COPY_SUCCESS_MESSAGE}
+                failText={COPY_FAIL_MESSAGE}
+              />
+              <p>{PRODUCTS_OVERVIEW_P1}</p>
+              {/* <p>{PRODUCTS_OVERVIEW_P2}</p>
             <p>{PRODUCTS_OVERVIEW_P3}</p> */}
-          </Col>
-        </Row>
+            </Col>
+          </Row>
+        </section>
 
         {/* PRODUCT CARDS */}
         <Row className="products-row">

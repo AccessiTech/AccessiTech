@@ -73,6 +73,21 @@ describe('Header Component', () => {
       expect(toggle).toHaveAttribute('aria-expanded', 'false');
     });
 
+    it.each([
+      ['/blog', 'Blog'],
+      ['/blog', 'Contact'],
+    ])('restores focus after selecting %s navigation link %s', (path, label) => {
+      renderWithRouter(<Header />, path);
+      const link = screen.getByRole('link', { name: label });
+      link.focus();
+      fireEvent.click(link);
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
+      expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    });
+
     it('closes when clicking outside or selecting a navigation link', () => {
       renderWithRouter(<Header />);
       const toggle = screen.getByRole('button', { name: 'Menu' });
@@ -81,6 +96,17 @@ describe('Header Component', () => {
       fireEvent.click(toggle);
       fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
       expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('stays open for pointer and click events inside the menu that are not links', () => {
+      renderWithRouter(<Header />);
+      const toggle = screen.getByRole('button', { name: 'Menu' });
+      const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+      fireEvent.pointerDown(navigation);
+      fireEvent.click(navigation);
+      fireEvent.keyDown(document, { key: 'Tab' });
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(navigation).toBeVisible();
     });
 
     it('closes when the route changes', () => {
@@ -134,6 +160,49 @@ describe('Header Component', () => {
   });
 
   describe('Navigation', () => {
+    it.each([
+      ['/blog/article', 'Blog', true],
+      ['/blogging', 'Blog', false],
+      ['/wcag/1.1.1', 'Learn', true],
+      ['/wcag-extra', 'Learn', false],
+      ['/services/consulting/qa', 'Consulting', true],
+      ['/services/consulting/qa', 'Services', false],
+      ['/products/endogenai', 'Products & Resources', true],
+      ['/about/team', 'About', false],
+    ])('matches %s against %s active state', (path, label, active) => {
+      renderWithRouter(<Header />, path);
+      expect(screen.getByRole('link', { name: label }).classList.contains('active')).toBe(active);
+    });
+
+    it('renders all navigation links from their configured destinations', () => {
+      renderWithRouter(<Header />, '/blog');
+      const expectedLinks: Array<[string, string]> = [
+        ['About', '/about'],
+        ['Portfolio', '/portfolio'],
+        ['Services', '/services'],
+        ['Consulting', '/services/consulting'],
+        ['ASaaPs', '/services/consulting/asaaps'],
+        ['AI Integration', '/services/consulting/ai-integration'],
+        ['QA', '/services/consulting/qa'],
+        ['Mentorship', '/services/mentorship'],
+        ['Courses & Content', '/services/mentorship/cccs'],
+        ['Coaching', '/services/mentorship/coaching'],
+        ['OpenClassrooms', '/services/mentorship/openclassrooms'],
+        ['Products & Resources', '/products'],
+        ['WCAG Series', '/products/wcag-series'],
+        ['EndogenAI', '/products/endogenai'],
+        ['Open-source projects', '/products/oss-asaaps'],
+        ['Curriculum & Content', '/products/cccs'],
+        ['Learn', '/wcag'],
+        ['Blog', '/blog'],
+        ['Contact', '/contact'],
+      ];
+
+      expectedLinks.forEach(([label, href]) => {
+        expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+      });
+    });
+
     it('shows navigation on home page', () => {
       renderWithRouter(<Header />, '/');
       expect(screen.getByLabelText('Main navigation')).toBeInTheDocument();

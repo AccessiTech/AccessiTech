@@ -38,10 +38,6 @@ describe('GetStartedSection', () => {
         screen.getByText(/open to full-time opportunities and contract work/)
       ).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Get in touch/i })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Explore my work' })).toHaveAttribute(
-        'href',
-        '/portfolio'
-      );
     });
 
     it('applies correct CSS class based on page prop', () => {
@@ -108,6 +104,13 @@ describe('GetStartedSection', () => {
   });
 
   describe('Custom button labels', () => {
+    it('renders a custom call button label', () => {
+      renderWithProviders(<GetStartedSection page="test" leftButtonLabel="Book a discussion" />);
+      expect(
+        screen.getByRole('button', { name: 'Book a discussion (opens in new tab)' })
+      ).toBeInTheDocument();
+    });
+
     it('renders custom right button label', () => {
       const customLabel = 'Start a Conversation';
       renderWithProviders(<GetStartedSection page="test" rightButtonLabel={customLabel} />);
@@ -122,6 +125,12 @@ describe('GetStartedSection', () => {
   });
 
   describe('Message button navigation', () => {
+    it('uses the explicit inquiry parameter rather than the page name', () => {
+      renderWithProviders(<GetStartedSection page="consulting" inquiryParam="qa" />);
+      fireEvent.click(screen.getByRole('button', { name: 'Get in touch' }));
+      expect(mockNavigate).toHaveBeenCalledWith('/contact?inquiry=qa');
+    });
+
     it('navigates to /contact with mentorship inquiry', () => {
       renderWithProviders(<GetStartedSection page="mentorship" />);
       const messageButton = screen.getByTestId('mentorship-hub-message-btn');
